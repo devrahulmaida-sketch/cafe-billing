@@ -5,10 +5,11 @@
   const APP_VERSION = 1;
 
   const DEFAULT_SETTINGS = {
-    cafeName: 'Meri Café',
-    tagline: 'Freshly made, warmly served',
-    address: '',
-    phone: '',
+    cafeName: 'Aarohi Veg Momo',
+    tagline: 'Mandsaur ka momos',
+    address: 'Station Road, Mandsaur',
+    phone: '8305254647',
+    whatsapp: '918305254647',
     gstin: '',
     taxPercent: 0,
     printerWidth: '80',
@@ -21,24 +22,50 @@
     directBaudRate: 9600,
     directPrinterType: 'none',
     directPrinterName: '',
-    receiptFooter: 'Thank you! Phir milenge!'
+    receiptFooter: 'Dhanyavaad! Phir milenge!'
   };
 
   const DEFAULT_PRODUCTS = [
-    { id: 'p-chai', name: 'Masala Chai', price: 20, category: 'Hot drinks', icon: '☕', available: true },
-    { id: 'p-ginger', name: 'Ginger Chai', price: 25, category: 'Hot drinks', icon: '🫚', available: true },
-    { id: 'p-coffee', name: 'Filter Coffee', price: 40, category: 'Hot drinks', icon: '☕', available: true },
-    { id: 'p-hot-choc', name: 'Hot Chocolate', price: 75, category: 'Hot drinks', icon: '🍫', available: true },
-    { id: 'p-cold-coffee', name: 'Cold Coffee', price: 80, category: 'Cold drinks', icon: '🥤', available: true },
-    { id: 'p-lime-soda', name: 'Fresh Lime Soda', price: 50, category: 'Cold drinks', icon: '🍋', available: true },
-    { id: 'p-iced-tea', name: 'Iced Lemon Tea', price: 60, category: 'Cold drinks', icon: '🧊', available: true },
-    { id: 'p-samosa', name: 'Samosa', price: 25, category: 'Snacks', icon: '🥟', available: true },
-    { id: 'p-bun', name: 'Bun Maska', price: 45, category: 'Snacks', icon: '🍞', available: true },
-    { id: 'p-sandwich', name: 'Veg Sandwich', price: 70, category: 'Snacks', icon: '🥪', available: true },
-    { id: 'p-fries', name: 'French Fries', price: 90, category: 'Snacks', icon: '🍟', available: true },
-    { id: 'p-maggi', name: 'Masala Maggi', price: 60, category: 'Meals', icon: '🍜', available: true },
-    { id: 'p-noodles', name: 'Veg Hakka Noodles', price: 90, category: 'Meals', icon: '🍜', available: true },
-    { id: 'p-pasta', name: 'White Sauce Pasta', price: 110, category: 'Meals', icon: '🍝', available: true }
+    { id: 'm-01', name: 'Veg steam momos (10 pcs)', price: 60, category: 'Steam', icon: '🥟', available: true },
+    { id: 'm-02', name: 'Corn cheese steam momos (8 pcs)', price: 120, category: 'Steam', icon: '🥟', available: true },
+    { id: 'm-03', name: 'Paneer steam momos (8 pcs)', price: 100, category: 'Steam', icon: '🥟', available: true },
+    { id: 'm-04', name: 'Cheese steam momos (8 pcs)', price: 110, category: 'Steam', icon: '🥟', available: true },
+    { id: 'm-05', name: 'Veg fried momos (10 pcs)', price: 90, category: 'Fried', icon: '🍟', available: true },
+    { id: 'm-06', name: 'Corn cheese fried momos (8 pcs)', price: 150, category: 'Fried', icon: '🍟', available: true },
+    { id: 'm-07', name: 'Paneer fried momos (8 pcs)', price: 120, category: 'Fried', icon: '🍟', available: true },
+    { id: 'm-08', name: 'Cheese fried momos (8 pcs)', price: 140, category: 'Fried', icon: '🍟', available: true },
+    { id: 'm-09', name: 'Cheese fried tandoori momos', price: 160, category: 'Tandoori', icon: '🔥', available: true },
+    { id: 'm-10', name: 'Paneer fried tandoori momos', price: 150, category: 'Tandoori', icon: '🔥', available: true },
+    { id: 'm-11', name: 'Corn cheese fried tandoori momos (rate confirm karo)', price: 0, category: 'Tandoori', icon: '🔥', available: false },
+    { id: 'm-12', name: 'Veg fried tandoori momos (rate confirm karo)', price: 0, category: 'Tandoori', icon: '🔥', available: false },
+    { id: 'm-13', name: 'Cheese fried gravy momos', price: 170, category: 'Gravy', icon: '🍛', available: true },
+    { id: 'm-14', name: 'Corn cheese fried gravy momos (rate confirm karo)', price: 0, category: 'Gravy', icon: '🍛', available: false },
+    { id: 'm-15', name: 'Paneer fried gravy momos (rate confirm karo)', price: 0, category: 'Gravy', icon: '🍛', available: false },
+    { id: 'm-16', name: 'Veg fried gravy momos (rate confirm karo)', price: 0, category: 'Gravy', icon: '🍛', available: false },
+    { id: 'm-17', name: 'Corn cheese fried crispy momos (rate confirm karo)', price: 0, category: 'Crispy', icon: '🥠', available: false },
+    { id: 'm-18', name: 'Paneer fried crispy momos (rate confirm karo)', price: 0, category: 'Crispy', icon: '🥠', available: false },
+    { id: 'm-19', name: 'Cheese fried crispy momos (rate confirm karo)', price: 0, category: 'Crispy', icon: '🥠', available: false },
+    { id: 'm-20', name: 'Veg fried crispy momos (rate confirm karo)', price: 0, category: 'Crispy', icon: '🥠', available: false },
+    { id: 'm-21', name: 'Cheese pizza momos (rate confirm karo)', price: 0, category: 'Pizza', icon: '🍕', available: false },
+    { id: 'm-22', name: 'Paneer pizza momos (rate confirm karo)', price: 0, category: 'Pizza', icon: '🍕', available: false },
+    { id: 'm-23', name: 'Corn cheese pizza momos (rate confirm karo)', price: 0, category: 'Pizza', icon: '🍕', available: false },
+    { id: 'm-24', name: 'Veg pizza momos', price: 150, category: 'Pizza', icon: '🍕', available: true },
+    { id: 'm-25', name: 'Cheese fried chipotle momos', price: 170, category: 'Chipotle', icon: '🌶️', available: true },
+    { id: 'm-26', name: 'Paneer fried chipotle momos', price: 160, category: 'Chipotle', icon: '🌶️', available: true },
+    { id: 'm-27', name: 'Veg fried chipotle momos', price: 140, category: 'Chipotle', icon: '🌶️', available: true },
+    { id: 'm-28', name: 'Corn cheese fried chipotle momos', price: 180, category: 'Chipotle', icon: '🌶️', available: true },
+    { id: 'm-29', name: 'Cheese tandoori chipotle momos', price: 190, category: 'Tandoori Chipotle', icon: '🌶️', available: true },
+    { id: 'm-30', name: 'Corn cheese tandoori chipotle momos', price: 200, category: 'Tandoori Chipotle', icon: '🌶️', available: true },
+    { id: 'm-31', name: 'Paneer tandoori chipotle momos', price: 180, category: 'Tandoori Chipotle', icon: '🌶️', available: true },
+    { id: 'm-32', name: 'Veg tandoori chipotle momos', price: 150, category: 'Tandoori Chipotle', icon: '🌶️', available: true },
+    { id: 'm-33', name: 'Paneer tandoori pizza momos', price: 200, category: 'Tandoori Pizza', icon: '🍕', available: true },
+    { id: 'm-34', name: 'Veg tandoori pizza momos (rate confirm karo)', price: 0, category: 'Tandoori Pizza', icon: '🍕', available: false },
+    { id: 'm-35', name: 'Cheese tandoori pizza momos (rate confirm karo)', price: 0, category: 'Tandoori Pizza', icon: '🍕', available: false },
+    { id: 'm-36', name: 'Corn cheese tandoori pizza momos (rate confirm karo)', price: 0, category: 'Tandoori Pizza', icon: '🍕', available: false },
+    { id: 'm-37', name: 'Paneer crispy chipotle momos (rate confirm karo)', price: 0, category: 'Crispy Chipotle', icon: '🌶️', available: false },
+    { id: 'm-38', name: 'Veg crispy chipotle momos (rate confirm karo)', price: 0, category: 'Crispy Chipotle', icon: '🌶️', available: false },
+    { id: 'm-39', name: 'Cheese crispy chipotle momos (rate confirm karo)', price: 0, category: 'Crispy Chipotle', icon: '🌶️', available: false },
+    { id: 'm-40', name: 'Corn cheese crispy chipotle momos', price: 240, category: 'Crispy Chipotle', icon: '🌶️', available: true },
   ];
 
   const PRODUCT_PALETTES = [
@@ -53,21 +80,30 @@
   const EMOJI_CHOICES = ['☕', '🍵', '🥤', '🧋', '🍋', '🧊', '🥟', '🍞', '🥪', '🍟', '🍜', '🍝', '🍔', '🍕', '🍰', '🍩'];
 
   const NAV_ITEMS = [
-    { view: 'new-order', label: 'New order', mobile: 'New order', icon: 'plus' },
-    { view: 'orders', label: 'Kitchen orders', mobile: 'Orders', icon: 'utensils' },
-    { view: 'history', label: 'Order history', mobile: 'History', icon: 'history' },
-    { view: 'reports', label: 'Sales & reports', mobile: 'Reports', icon: 'chart' },
-    { view: 'menu', label: 'Menu items', mobile: 'Menu', icon: 'menu' },
+    { view: 'new-order', label: 'Naya order', mobile: 'Naya order', icon: 'plus' },
+    { view: 'orders', label: 'Kitchen ke order', mobile: 'Orders', icon: 'utensils' },
+    { view: 'history', label: 'Purane order', mobile: 'Purane', icon: 'history' },
+    { view: 'reports', label: 'Aaj ka hisaab', mobile: 'Hisaab', icon: 'chart' },
+    { view: 'menu', label: 'Menu ke item', mobile: 'Menu', icon: 'menu' },
     { view: 'settings', label: 'Settings', mobile: 'Settings', icon: 'settings' }
   ];
 
+  const PANEL = /admin/i.test(location.hash || '') ? 'admin' : 'customer';
+  const CUSTOMER_VIEW = 'new-order';
+
+  function navItemsForPanel() {
+    return PANEL === 'customer'
+      ? NAV_ITEMS.filter(item => item.view === CUSTOMER_VIEW)
+      : NAV_ITEMS.filter(item => item.view !== CUSTOMER_VIEW);
+  }
+
   const PAGE_META = {
-    'new-order': { title: 'New order', subtitle: 'Tap products, print the parchi, and keep things moving.' },
-    orders: { title: 'Kitchen orders', subtitle: 'From a fresh parchi to a happy handover.' },
-    history: { title: 'Order history', subtitle: 'Every order, safely in one place.' },
-    reports: { title: 'Sales & reports', subtitle: 'Daily totals, day closing, and your monthly picture.' },
-    menu: { title: 'Menu items', subtitle: 'Your products, prices, and availability.' },
-    settings: { title: 'Settings', subtitle: 'Make Counter work the way your cafe does.' }
+    'new-order': { title: 'Naya order', subtitle: 'Item tap karo, parchi banao, kaam chalu rakho.' },
+    orders: { title: 'Kitchen ke order', subtitle: 'Nayi parchi se customer ke haath tak.' },
+    history: { title: 'Purane order', subtitle: 'Har order, ek hi jagah safe.' },
+    reports: { title: 'Aaj ka hisaab', subtitle: 'Roz ka total, din band, aur mahine ka hisaab.' },
+    menu: { title: 'Menu ke item', subtitle: 'Aapke item, rate, aur available hai ya nahi.' },
+    settings: { title: 'Settings', subtitle: 'Counter ko apni dukaan ke hisaab se set karo.' }
   };
 
   const ICON_PATHS = {
@@ -255,11 +291,11 @@
   }
 
   function orderTypeLabel(type) {
-    return type === 'takeaway' ? 'Takeaway' : 'Dine-in';
+    return type === 'takeaway' ? 'Parcel' : 'Dukaan par';
   }
 
   function statusLabel(status) {
-    return ({ preparing: 'Preparing', ready: 'Ready', delivered: 'Delivered', cancelled: 'Cancelled' })[status] || status;
+    return ({ preparing: 'Ban raha hai', ready: 'Taiyar', delivered: 'De diya', cancelled: 'Cancel' })[status] || status;
   }
 
   function statusClass(status) {
@@ -384,7 +420,8 @@
       directBaudRate: [9600, 19200, 38400, 57600, 115200].includes(Number(incomingSettings.directBaudRate)) ? Number(incomingSettings.directBaudRate) : 9600,
       directPrinterType: ['none', 'serial', 'usb', 'ble'].includes(incomingSettings.directPrinterType) ? incomingSettings.directPrinterType : 'none',
       directPrinterName: String(incomingSettings.directPrinterName || '').slice(0, 100),
-      receiptFooter: String(incomingSettings.receiptFooter ?? DEFAULT_SETTINGS.receiptFooter).replace('Thank you! Phir milenge ☕', 'Thank you! Phir milenge!').slice(0, 150)
+      whatsapp: String(incomingSettings.whatsapp || '').slice(0, 20),
+    receiptFooter: String(incomingSettings.receiptFooter ?? DEFAULT_SETTINGS.receiptFooter).replace('Thank you! Phir milenge ☕', 'Dhanyavaad! Phir milenge!').slice(0, 150)
     };
     const products = Array.isArray(raw.products) ? raw.products.filter(product => product && product.name).map(normalizeProduct) : defaults.products;
     const orders = Array.isArray(raw.orders) ? raw.orders.filter(order => order && Array.isArray(order.items)).map(normalizeOrder) : [];
@@ -442,7 +479,7 @@
   const ui = {
     view: 'new-order',
     search: '',
-    category: 'All items',
+    category: 'Saare item',
     extrasOpen: false,
     printAfterSave: state.settings.autoPrintKitchen,
     cartOpen: false,
@@ -698,7 +735,7 @@
     const today = todayKey();
     const closed = isDayClosed(today);
     const activeCount = activeOrders().length;
-    const navHtml = NAV_ITEMS.map((item, index) => {
+    const navHtml = navItemsForPanel().map((item, index) => {
       const active = ui.view === item.view;
       const count = item.view === 'orders' && activeCount ? `<span class="nav-count">${activeCount}</span>` : '';
       const section = index === 0 ? '<div class="sidebar-section-label">Workspace</div>' : index === 5 ? '<div class="sidebar-section-label" style="margin-top:22px">System</div>' : '';
@@ -722,14 +759,14 @@
           <div class="store-avatar">${icon('store', 18)}</div>
           <div style="min-width:0">
             <div class="store-name" title="${esc(state.settings.cafeName)}">${esc(state.settings.cafeName)}</div>
-            <div class="store-caption">Your cafe · Counter 01</div>
+            <div class="store-caption">${PANEL === 'customer' ? 'Customer panel' : 'Dukaan panel'}</div>
           </div>
         </div>
-        <button class="store-status" data-action="${closed ? 'view-day' : 'navigate'}" ${closed ? `data-date="${today}"` : 'data-view="reports"'}>
+        ${PANEL === 'admin' ? `<button class="store-status" data-action="${closed ? 'view-day' : 'navigate'}" ${closed ? `data-date="${today}"` : 'data-view="reports"'}>
           <span class="status-dot${closed ? ' closed' : ''}"></span>
-          <span>${closed ? 'Counter closed for today' : 'Counter open for business'}</span>
+          <span>${closed ? 'Aaj dukaan band hai' : 'Dukaan khuli hai'}</span>
           <span style="margin-left:auto">${icon('chevronRight', 13)}</span>
-        </button>
+        </button>` : `<div class="store-status" style="cursor:default"><span class="status-dot"></span><span>Menu se order karo</span></div>`}
       </div>
       <div class="sidebar-save" id="sidebarSaveStatus">${saveStatusHtml()}</div>`;
   }
@@ -758,17 +795,17 @@
       <div class="topbar-actions">
         <div class="today-chip">${icon('calendar', 16)}<span>${esc(prettyDate(today))}</span></div>
         <div class="counter-badge${closed || offline ? ' closed' : ''}">
-          <span class="status-dot"></span><span>${offline ? 'Offline · saved locally' : closed ? 'Counter closed' : 'Counter open'}</span>
+          <span class="status-dot"></span><span>${offline ? 'Offline · saved locally' : closed ? 'Dukaan band' : 'Dukaan khuli'}</span>
         </div>
-        ${showNewOrderButton ? `<button class="btn btn-primary btn-sm" data-action="navigate" data-view="new-order">${icon('plus', 15)} New order</button>` : ''}
-        <button class="icon-button" data-action="navigate" data-view="settings" aria-label="Open settings" title="Settings">${icon('settings', 17)}</button>
+        ${showNewOrderButton && PANEL === 'admin' ? `<button class="btn btn-primary btn-sm" data-action="navigate" data-view="new-order">${icon('plus', 15)} Naya order</button>` : ''}
+        ${PANEL === 'admin' ? `<button class="icon-button" data-action="navigate" data-view="settings" aria-label="Settings kholo" title="Settings">${icon('settings', 17)}</button>` : ''}
       </div>`;
   }
 
   function renderMobileNav() {
     const activeCount = activeOrders().length;
     const views = ['new-order', 'orders', 'history', 'reports'];
-    const items = NAV_ITEMS.filter(item => views.includes(item.view)).map(item => {
+    const items = navItemsForPanel().filter(item => views.includes(item.view)).map(item => {
       const active = ui.view === item.view;
       const isNew = item.view === 'new-order';
       const count = item.view === 'orders' && activeCount ? `<span class="mobile-nav-count">${activeCount}</span>` : '';
@@ -817,6 +854,7 @@
   }
 
   function navigate(view) {
+    if (PANEL === 'customer' && view !== CUSTOMER_VIEW) view = CUSTOMER_VIEW;
     if (!PAGE_META[view]) return;
     ui.view = view;
     ui.cartOpen = false;
@@ -833,13 +871,13 @@
   /* New order screen */
   function categoryNames() {
     const categories = [...new Set(availableProducts().map(product => product.category))];
-    return ['All items', ...categories];
+    return ['Saare item', ...categories];
   }
 
   function filteredProducts() {
     const query = ui.search.trim().toLowerCase();
     return state.products.filter(product => {
-      if (ui.category !== 'All items' && product.category !== ui.category) return false;
+      if (ui.category !== 'Saare item' && product.category !== ui.category) return false;
       if (query && !`${product.name} ${product.category}`.toLowerCase().includes(query)) return false;
       return true;
     }).sort((a, b) => Number(b.available) - Number(a.available));
@@ -847,14 +885,14 @@
 
   function categoryTabsHtml() {
     const categories = categoryNames();
-    if (!categories.includes(ui.category)) ui.category = 'All items';
+    if (!categories.includes(ui.category)) ui.category = 'Saare item';
     return categories.map(category => `<button class="category-tab${ui.category === category ? ' active' : ''}" data-action="set-category" data-category="${esc(category)}">${esc(category)}</button>`).join('');
   }
 
   function productCardsHtml() {
     const products = filteredProducts();
     if (!products.length) {
-      return `<div class="card" style="grid-column:1/-1">${emptyState('search', 'No products found', 'Try another name or category. You can also add a new item from Menu items.', `<button class="btn btn-secondary" data-action="navigate" data-view="menu">Manage menu</button>`)}</div>`;
+      return `<div class="card" style="grid-column:1/-1">${emptyState('search', 'Koi item nahi mila', 'Try another name or category. You can also add a new item from Menu items.', `<button class="btn btn-secondary" data-action="navigate" data-view="menu">Manage menu</button>`)}</div>`;
     }
     return products.map(product => {
       const cartItem = state.draft.items.find(item => item.productId === product.id);
@@ -884,7 +922,7 @@
 
   function menuMetaHtml() {
     const count = filteredProducts().length;
-    return `<span>${count} product${count === 1 ? '' : 's'}</span><span>${ui.category === 'All items' ? 'Tap + to add' : esc(ui.category)}</span>`;
+    return `<span>${count} product${count === 1 ? '' : 's'}</span><span>${ui.category === 'Saare item' ? 'Tap + to add' : esc(ui.category)}</span>`;
   }
 
   function cartItemsHtml() {
@@ -981,7 +1019,7 @@
           </label>
         </div>
         <button class="btn btn-primary btn-lg btn-block confirm-order-button" data-action="place-order" ${itemCount ? '' : 'disabled'}>
-          <span>${icon(closed ? 'unlock' : 'checkCircle', 18)} ${closed ? 'Reopen & confirm' : 'Confirm order'}</span>
+          <span>${icon(closed ? 'unlock' : 'checkCircle', 18)} ${closed ? 'Reopen & confirm' : 'Order pakka karo'}</span>
           <strong id="cartButtonTotal">${money(totals.total)}</strong>
         </button>
         <p class="cart-footnote">The order goes to Kitchen. It is added to sales when you mark it delivered.</p>
@@ -989,6 +1027,10 @@
   }
 
   function renderNewOrder() {
+    return PANEL === 'customer' ? renderCustomerMenu() : renderStaffOrder();
+  }
+
+  function renderStaffOrder() {
     const todaySummary = summarizeDay(todayKey());
     return `<div class="new-order-layout">
       <section class="menu-zone" aria-label="Product menu">
@@ -1005,6 +1047,18 @@
       </section>
       <aside id="cartPanel" class="cart-panel" aria-label="Current order">${cartHtml()}</aside>
     </div>`;
+  }
+
+  function renderCustomerMenu() {
+    return `
+      <div class="customer-hero">
+        <div>
+          <h2>${esc(state.settings.cafeName)}</h2>
+          <p>${esc(state.settings.tagline || 'Taza momos, garam garam')} · ${esc(state.settings.address || 'Mandsaur')}</p>
+        </div>
+        <span class="customer-chip">${icon('bag', 14)} Aapka order</span>
+      </div>
+      ${renderStaffOrder()}`;
   }
 
   function renderProductArea() {
@@ -1108,7 +1162,8 @@
       <div class="kitchen-order-footer">
         <div><div class="order-amount-label">${paymentLabel(order.paymentMethod)} · to collect</div><div class="order-amount">${money(order.total)}</div></div>
         <div class="order-actions">
-          <button class="icon-button" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen" aria-label="Print kitchen parchi" title="Print parchi">${icon('printer', 16)}</button>
+          <button class="icon-button" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen" aria-label="Parchi print karo" title="Parchi print">${icon('printer', 16)}</button>
+        <button class="icon-button" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="kitchen" aria-label="Parchi WhatsApp par bhejo" title="Parchi WhatsApp">${whatsappIcon(16)}</button>
           ${closed ? '<span class="chip chip-neutral">Day closed</span>' : ready ?
             `<button class="btn btn-green btn-sm" data-action="deliver-order" data-id="${esc(order.id)}">${icon('check', 14)} Delivered</button>` :
             `<button class="btn btn-primary btn-sm" data-action="ready-order" data-id="${esc(order.id)}">Mark ready ${icon('arrowRight', 13)}</button>`}
@@ -1124,7 +1179,7 @@
         <span class="chip ${ready ? 'chip-green' : 'chip-amber'}">${orders.length}</span>
       </div>
       <div class="order-card-list">
-        ${orders.length ? orders.map(kitchenOrderCard).join('') : `<div class="card">${emptyState(ready ? 'checkCircle' : 'cup', ready ? 'Nothing waiting for pickup' : 'No orders being prepared', ready ? 'When an order is marked ready, it will appear here.' : 'Confirm a new order and print its parchi. It will appear here for the kitchen.', '', true)}</div>`}
+        ${orders.length ? orders.map(kitchenOrderCard).join('') : `<div class="card">${emptyState(ready ? 'checkCircle' : 'cup', ready ? 'Pickup ke liye kuch nahi' : 'Abhi koi order nahi ban raha', ready ? 'Order ready hote hi yahan dikhega.' : 'Naya order pakka karo aur parchi print karo. Yahan kitchen ke liye dikhega.', '', true)}</div>`}
       </div>
     </section>`;
   }
@@ -1138,10 +1193,10 @@
     const earlierActive = active.filter(order => order.dayKey !== todayKey());
     return `
       <div class="stats-grid">
-        ${statCard('Preparing', String(preparing.length), 'cup', 'In the kitchen right now', 'amber')}
-        ${statCard('Ready to serve', String(ready.length), 'checkCircle', 'Waiting for handover', 'green')}
-        ${statCard('Open order value', money(activeOrderValue()), 'wallet', 'Not included in sales yet', 'blue')}
-        ${statCard('Delivered today', String(todaySummary.orderCount), 'bag', `${money(todaySummary.sales)} in today's sales`, '')}
+        ${statCard('Ban raha hai', String(preparing.length), 'cup', 'Abhi kitchen mein', 'amber')}
+        ${statCard('Ready to serve', String(ready.length), 'checkCircle', 'Dene ke liye taiyar', 'green')}
+        ${statCard('Khule order ki value', money(activeOrderValue()), 'wallet', 'Abhi sale mein nahi juda', 'blue')}
+        ${statCard('Aaj de diye', String(todaySummary.orderCount), 'bag', `${money(todaySummary.sales)} in today's sales`, '')}
       </div>
       ${earlierActive.length ? `<div class="notice notice-amber" style="margin-bottom:15px">${icon('alert', 17)}<div><strong>${earlierActive.length} earlier order${earlierActive.length > 1 ? 's are' : ' is'} still open.</strong> Please deliver or cancel ${earlierActive.length > 1 ? 'them' : 'it'} so older day totals stay correct.</div></div>` : ''}
       <div class="kitchen-toolbar">
@@ -1152,11 +1207,11 @@
         <div class="kitchen-legend">${icon('info', 14)} Sales update only after delivery</div>
       </div>
       ${ui.kitchenFilter === 'active' ? (
-        active.length ? `<div class="kitchen-columns">${kitchenColumn('Preparing', preparing)}${kitchenColumn('Ready to serve', ready, true)}</div>` :
-        `<div class="card">${emptyState('checkCircle', 'Kitchen is all clear', 'No active orders right now. Take a new order whenever a customer arrives.', `<button class="btn btn-primary" data-action="navigate" data-view="new-order">${icon('plus', 16)} Take new order</button>`)}</div>`
+        active.length ? `<div class="kitchen-columns">${kitchenColumn('Ban raha hai', preparing)}${kitchenColumn('Ready to serve', ready, true)}</div>` :
+        `<div class="card">${emptyState('checkCircle', 'Kitchen khali hai', 'No active orders right now. Take a new order whenever a customer arrives.', `<button class="btn btn-primary" data-action="navigate" data-view="new-order">${icon('plus', 16)} Take new order</button>`)}</div>`
       ) : (
         deliveredToday.length ? `<div class="card data-card">${desktopOrderTable(deliveredToday)}${mobileOrderList(deliveredToday)}</div>` :
-        `<div class="card">${emptyState('bag', 'No deliveries yet today', 'Delivered orders will appear here and in your daily sales report.', '', true)}</div>`
+        `<div class="card">${emptyState('bag', 'Aaj abhi kuch deliver nahi hua', 'Delivered orders will appear here and in your daily sales report.', '', true)}</div>`
       )}`;
   }
 
@@ -1198,9 +1253,9 @@
         <tbody>${orders.map(order => `<tr>
           <td><div class="table-primary">${invoiceOrderNumber(order.number)}</div><div class="table-secondary">${shortDate(order.dayKey)} · ${formatTime(order.createdAt)}</div></td>
           <td><div class="table-primary">${orderItemCount(order)} item${orderItemCount(order) === 1 ? '' : 's'}</div><div class="table-secondary" style="max-width:220px">${esc(itemsSummary(order))}</div></td>
-          <td><div>${orderTypeLabel(order.orderType)}</div><div class="table-secondary">${order.tableNo ? `Table ${esc(order.tableNo)}` : order.customerName ? esc(order.customerName) : 'Walk-in customer'}</div></td>
+          <td><div>${orderTypeLabel(order.orderType)}</div><div class="table-secondary">${order.tableNo ? `Table ${esc(order.tableNo)}` : order.customerName ? esc(order.customerName) : 'Seedha aaya customer'}</div></td>
           <td>${statusChip(order.status)}</td>
-          <td><div>${paymentLabel(order.paymentMethod)}</div><div class="table-secondary">${order.status === 'delivered' ? 'Paid' : order.status === 'cancelled' ? 'Not collected' : 'On handover'}</div></td>
+          <td><div>${paymentLabel(order.paymentMethod)}</div><div class="table-secondary">${order.status === 'delivered' ? 'Paisa mila' : order.status === 'cancelled' ? 'Paisa nahi mila' : 'Dete waqt'}</div></td>
           <td class="table-amount">${money(order.total)}</td>
           <td class="table-action"><button class="btn btn-secondary btn-sm" data-action="view-order" data-id="${esc(order.id)}">View ${icon('chevronRight', 13)}</button></td>
         </tr>`).join('')}</tbody>
@@ -1219,7 +1274,7 @@
       </div>
       <div class="order-list-items">${esc(itemsSummary(order, 3))}</div>
       <div class="order-list-bottom">
-        <div><div class="table-secondary">${paymentLabel(order.paymentMethod)} · ${order.status === 'delivered' ? 'Paid' : order.status === 'cancelled' ? 'Cancelled' : 'To collect'}</div><div class="order-list-total">${money(order.total)}</div></div>
+        <div><div class="table-secondary">${paymentLabel(order.paymentMethod)} · ${order.status === 'delivered' ? 'Paisa mila' : order.status === 'cancelled' ? 'Cancel' : 'Lena hai'}</div><div class="order-list-total">${money(order.total)}</div></div>
         <button class="btn btn-secondary btn-sm" data-action="view-order" data-id="${esc(order.id)}">Details</button>
       </div>
     </article>`).join('')}</div>`;
@@ -1228,7 +1283,7 @@
   function historyResultsHtml() {
     const orders = historyOrders();
     if (!orders.length) {
-      return `<div class="card">${emptyState('history', 'No orders found', 'Try another date, status, or search term.', `<button class="btn btn-secondary" data-action="clear-history-filters">Clear filters</button>`)}</div>`;
+      return `<div class="card">${emptyState('history', 'Koi order nahi mila', 'Doosri tareekh, status ya naam try karo.', `<button class="btn btn-secondary" data-action="clear-history-filters">Clear filters</button>`)}</div>`;
     }
     return `<div class="card data-card">${desktopOrderTable(orders)}${mobileOrderList(orders)}</div>`;
   }
@@ -1289,7 +1344,7 @@
   }
 
   function topProductsHtml(products, limit = 5) {
-    if (!products.length) return emptyState('chart', 'No sales to show yet', 'Your best-selling products will appear here after delivery.', '', true);
+    if (!products.length) return emptyState('chart', 'Abhi koi sale nahi', 'Sabse zyada bikne wale item delivery ke baad yahan dikhenge.', '', true);
     return `<div class="top-products">${products.slice(0, limit).map((product, index) => `<div class="top-product-row">
       <span class="top-product-rank">${index + 1}</span>
       <span class="top-product-emoji">${esc(product.icon)}</span>
@@ -1333,10 +1388,10 @@
       ${earlierOpen.length ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:center">${icon('history', 16)}<span>${earlierOpen.length} earlier business day${earlierOpen.length === 1 ? ' is' : 's are'} still open. Close ${earlierOpen.length === 1 ? 'it' : 'them'} from Daily history when ready.</span></div><button class="text-button" data-action="show-daily-history" style="white-space:nowrap">View days ${icon('arrowRight', 13)}</button></div>` : ''}
       ${summary.activeCount ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:flex-start">${icon('clock', 16)}<span><strong>${summary.activeCount} order${summary.activeCount === 1 ? '' : 's'} still active.</strong> Sales and the day total will update after delivery.</span></div><button class="text-button" data-action="go-kitchen" style="white-space:nowrap">View orders ${icon('arrowRight', 13)}</button></div>` : ''}
       <div class="stats-grid">
-        ${statCard('Total sales', money(summary.sales), 'wallet', 'Delivered orders only', 'green')}
-        ${statCard('Delivered orders', String(summary.orderCount), 'receipt', 'Completed and paid', 'blue')}
-        ${statCard('Items sold', String(summary.itemCount), 'box', 'Across all delivered orders', '')}
-        ${statCard('Average order', money(summary.averageOrder), 'chart', `${day?.closedAt ? 'Day closed' : 'Day open'} · ${shortDate(today)}`, 'amber')}
+        ${statCard('Total sale', money(summary.sales), 'wallet', 'Sirf de diye order', 'green')}
+        ${statCard('De diye order', String(summary.orderCount), 'receipt', 'Ho gaya aur paisa mila', 'blue')}
+        ${statCard('Bike hue item', String(summary.itemCount), 'box', 'Saare de diye order milake', '')}
+        ${statCard('Average order', money(summary.averageOrder), 'chart', `${day?.closedAt ? 'Din band' : 'Din khula'} · ${shortDate(today)}`, 'amber')}
       </div>
       <div class="report-grid">
         <div class="report-stack">
@@ -1373,7 +1428,7 @@
 
   function dayStatusChip(key) {
     const closed = isDayClosed(key);
-    return `<span class="chip ${closed ? 'chip-neutral' : 'chip-green'}">${closed ? 'Closed' : 'Open'}</span>`;
+    return `<span class="chip ${closed ? 'chip-neutral' : 'chip-green'}">${closed ? 'Band' : 'Khula'}</span>`;
   }
 
   function dailyHistoryHtml() {
@@ -1430,7 +1485,7 @@
 
   function monthDayTableHtml(rows) {
     const visibleRows = ui.showAllMonthDays ? rows : rows.filter(row => row.orderCount || row.activeCount || row.cancelledCount || state.days[row.dateKey]);
-    if (!visibleRows.length) return emptyState('calendar', 'No activity this month', 'Choose another month or confirm your first order.', '', true);
+    if (!visibleRows.length) return emptyState('calendar', 'Is mahine koi kaam nahi', 'Doosra mahina chuno ya pehla order pakka karo.', '', true);
     return `<div class="table-wrap">
       <table class="data-table">
         <thead><tr><th>Date</th><th>Orders</th><th>Items</th><th>Sales</th><th>Cash / UPI / Card</th><th></th></tr></thead>
@@ -1439,7 +1494,7 @@
           <td>${row.orderCount}</td>
           <td>${row.itemCount}</td>
           <td class="table-amount">${money(row.sales)}</td>
-          <td><div>${money(row.payments.cash.amount)} / ${money(row.payments.upi.amount)} / ${money(row.payments.card.amount)}</div><div class="table-secondary">${row.activeCount ? `${row.activeCount} active` : isDayClosed(row.dateKey) ? 'Closed' : 'No open orders'}</div></td>
+          <td><div>${money(row.payments.cash.amount)} / ${money(row.payments.upi.amount)} / ${money(row.payments.card.amount)}</div><div class="table-secondary">${row.activeCount ? `${row.activeCount} active` : isDayClosed(row.dateKey) ? 'Band' : 'Koi khula order nahi'}</div></td>
           <td class="table-action"><button class="btn btn-secondary btn-sm" data-action="view-day" data-date="${row.dateKey}">View</button></td>
         </tr>`).join('')}</tbody>
       </table>
@@ -1450,10 +1505,10 @@
     const summary = summarizeMonth(ui.reportMonth);
     return `
       <div class="stats-grid">
-        ${statCard('Monthly sales', money(summary.sales), 'wallet', monthLabel(ui.reportMonth), 'green')}
-        ${statCard('Delivered orders', String(summary.orderCount), 'receipt', `${summary.daysWithSales} day${summary.daysWithSales === 1 ? '' : 's'} with sales`, 'blue')}
-        ${statCard('Items sold', String(summary.itemCount), 'box', `${summary.averageOrder ? money(summary.averageOrder) : '₹0'} average order`, '')}
-        ${statCard('Average sales day', money(summary.averageDailySales), 'chart', 'Only days with delivered sales', 'amber')}
+        ${statCard('Mahine ki sale', money(summary.sales), 'wallet', monthLabel(ui.reportMonth), 'green')}
+        ${statCard('De diye order', String(summary.orderCount), 'receipt', `${summary.daysWithSales} day${summary.daysWithSales === 1 ? '' : 's'} with sales`, 'blue')}
+        ${statCard('Bike hue item', String(summary.itemCount), 'box', `${summary.averageOrder ? money(summary.averageOrder) : '₹0'} average order`, '')}
+        ${statCard('Average din ki sale', money(summary.averageDailySales), 'chart', 'Sirf sale wale din', 'amber')}
       </div>
       <section class="card sales-chart-card">
         <div class="chart-header"><div><h2 class="section-title">Day-wise sales</h2><p class="section-subtitle">${esc(monthLabel(ui.reportMonth))}</p></div><div class="chart-legend"><span class="chart-legend-dot"></span> Delivered sales</div></div>
@@ -1461,7 +1516,7 @@
       </section>
       <div class="report-grid" style="margin-top:16px">
         <section class="card data-card">
-          <div class="section-header" style="padding:17px 17px 0"><div><h2 class="section-title">Daily breakdown</h2><p class="section-subtitle">${ui.showAllMonthDays ? 'Showing every calendar day.' : 'Days with orders or saved day records.'}</p></div><button class="text-button" data-action="toggle-month-days">${ui.showAllMonthDays ? 'Active days only' : 'Show all days'}</button></div>
+          <div class="section-header" style="padding:17px 17px 0"><div><h2 class="section-title">Daily breakdown</h2><p class="section-subtitle">${ui.showAllMonthDays ? 'Har tareekh dikha rahe hain.' : 'Jis din order ya record hai.'}</p></div><button class="text-button" data-action="toggle-month-days">${ui.showAllMonthDays ? 'Sirf kaam wale din' : 'Saare din dekho'}</button></div>
           ${monthDayTableHtml(summary.rows)}
         </section>
         <div class="report-stack">
@@ -1515,7 +1570,7 @@
   function manageProductGridHtml() {
     const products = filteredManageProducts();
     if (!products.length) {
-      return `<div class="card" style="grid-column:1/-1">${emptyState('menu', ui.menuSearch ? 'No matching menu items' : 'Your menu is empty', ui.menuSearch ? 'Try a different product name or category.' : 'Add your first chai, snack, or meal to start taking orders.', `<button class="btn btn-primary" data-action="add-product-modal">${icon('plus', 16)} Add menu item</button>`)}</div>`;
+      return `<div class="card" style="grid-column:1/-1">${emptyState('menu', ui.menuSearch ? 'Aisa koi item nahi mila' : 'Your menu is empty', ui.menuSearch ? 'Doosra item naam ya category try karo.' : 'Pehla chai, snack ya khana daal ke order lena shuru karo.', `<button class="btn btn-primary" data-action="add-product-modal">${icon('plus', 16)} Add menu item</button>`)}</div>`;
     }
     return products.map(product => {
       const palette = productPalette(product);
@@ -1529,7 +1584,7 @@
           </div>
         </div>
         <div class="manage-product-footer">
-          <div class="availability-control"><label class="switch"><input type="checkbox" data-change="product-availability" data-id="${esc(product.id)}"${product.available ? ' checked' : ''} aria-label="${esc(product.name)} availability"><span class="switch-track"></span></label><span>${product.available ? 'Available' : 'Unavailable'}</span></div>
+          <div class="availability-control"><label class="switch"><input type="checkbox" data-change="product-availability" data-id="${esc(product.id)}"${product.available ? ' checked' : ''} aria-label="${esc(product.name)} availability"><span class="switch-track"></span></label><span>${product.available ? 'Available' : 'Nahi hai'}</span></div>
           <div class="manage-actions">
             <button class="icon-button" data-action="edit-product-modal" data-id="${esc(product.id)}" aria-label="Edit ${esc(product.name)}">${icon('edit', 14)}</button>
             <button class="icon-button delete-button" data-action="delete-product" data-id="${esc(product.id)}" aria-label="Delete ${esc(product.name)}">${icon('trash', 14)}</button>
@@ -1563,7 +1618,7 @@
     ui.selectedEmoji = product?.icon || '☕';
     const categories = [...new Set(['Hot drinks', 'Cold drinks', 'Snacks', 'Meals', ...state.products.map(item => item.category)])];
     showModal(`
-      <div class="modal-header"><div><h2>${product ? 'Edit menu item' : 'Add a menu item'}</h2><p>${product ? 'Update the product, price, or availability.' : 'This product will appear on your New order screen.'}</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon('x', 18)}</button></div>
+      <div class="modal-header"><div><h2>${product ? 'Menu item badlo' : 'Naya item daalo'}</h2><p>${product ? 'Update the product, price, or availability.' : 'This product will appear on your New order screen.'}</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon('x', 18)}</button></div>
       <form id="productForm">
         <input type="hidden" id="productId" value="${esc(product?.id || '')}">
         <div class="modal-body">
@@ -1576,7 +1631,7 @@
             <label class="checkbox-row full-width"><input id="productAvailable" type="checkbox"${product?.available === false ? '' : ' checked'}><span><strong>Available to order</strong><br>Turn this off to hide the product from new orders without deleting its history.</span></label>
           </div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">${icon('check', 16)} ${product ? 'Save changes' : 'Add to menu'}</button></div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">${icon('check', 16)} ${product ? 'Save karo' : 'Menu mein daalo'}</button></div>
       </form>`);
     setTimeout(() => document.getElementById('productName')?.focus(), 100);
   }
@@ -1618,16 +1673,16 @@
     confirmDialog({
       title: `Delete ${product.name}?`,
       message: 'This item will be removed from the menu and any current draft. Past orders and reports will not change.',
-      confirmLabel: 'Delete item',
+      confirmLabel: 'Item hatao',
       danger: true,
       onConfirm: () => {
         state.products = state.products.filter(item => item.id !== productId);
         state.draft.items = state.draft.items.filter(item => item.productId !== productId);
         if (!state.draft.items.length) state.draft.discount = 0;
-        if (ui.category === product.category) ui.category = 'All items';
+        if (ui.category === product.category) ui.category = 'Saare item';
         saveState();
         renderAll();
-        toast('Menu item deleted. Past bills are unchanged.', 'success');
+        toast('Item hata diya. Purane bill waise hi rahenge.', 'success');
       }
     });
   }
@@ -1732,13 +1787,13 @@
     state.settings.receiptFooter = document.getElementById('settingsFooter').value.trim().slice(0, 150);
     saveState();
     renderAll();
-    toast('Cafe details saved. New receipts will use these details.', 'success');
+    toast('Dukaan ki detail save ho gayi. Nayi parchi par yeh aayega.', 'success');
   }
 
   function saveBillingSettings() {
     const width = document.querySelector('input[name="printerWidth"]:checked')?.value || '80';
     const tax = Number(document.getElementById('settingsTax').value);
-    if (!Number.isFinite(tax) || tax < 0 || tax > 100) return toast('Tax percentage must be between 0 and 100.', 'error');
+    if (!Number.isFinite(tax) || tax < 0 || tax > 100) return toast('Tax 0 se 100 ke beech rakho.', 'error');
     state.settings.printerWidth = width === '58' ? '58' : '80';
     state.settings.taxPercent = roundMoney(tax);
     state.settings.autoPrintKitchen = document.getElementById('settingsAutoPrint').checked;
@@ -1750,7 +1805,7 @@
     ui.receiptPreviewWidth = state.settings.printerWidth;
     saveState();
     renderAll();
-    toast('Billing and printer settings saved.', 'success');
+    toast('Bill aur printer ki setting save ho gayi.', 'success');
   }
 
   /* Generic modal helpers */
@@ -1795,7 +1850,7 @@
   /* Order confirmation and order details */
   function placeOrder() {
     const items = draftItemsDetailed();
-    if (!items.length) return toast('Add at least one product to the order.', 'error');
+    if (!items.length) return toast('Pehle koi item to daalo.', 'error');
     const invalidItem = items.find(item => !item.product.available);
     if (invalidItem) return toast(`${invalidItem.product.name} is no longer available. Remove it from the order first.`, 'error');
     const today = todayKey();
@@ -1803,7 +1858,7 @@
       confirmDialog({
         title: 'Today\'s counter is closed',
         message: 'To take another order today, reopen this business day. The earlier closing record will remain in your history.',
-        confirmLabel: 'Reopen & confirm order',
+        confirmLabel: 'Din kholo aur order pakka karo',
         onConfirm: () => {
           reopenDayRecord(today);
           createConfirmedOrder();
@@ -1868,11 +1923,12 @@
     renderAll();
     showOrderSuccess(order);
     toast(`Order ${invoiceOrderNumber(order.number)} confirmed and sent to the kitchen.`, 'success');
-    if (ui.printAfterSave) printOrder(order.id, 'kitchen');
+    if (ui.printAfterSave && PANEL !== 'customer') printOrder(order.id, 'kitchen');
   }
 
   function showOrderSuccess(order) {
-    const location = order.tableNo ? `Table ${order.tableNo}` : order.customerName || 'Walk-in customer';
+    if (PANEL === 'customer') return showCustomerOrderSuccess(order);
+    const location = order.tableNo ? `Table ${order.tableNo}` : order.customerName || 'Seedha aaya customer';
     showModal(`
       <div class="modal-header"><div><h2>Order confirmed</h2><p>Your kitchen order is saved and ready to prepare.</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon('x', 18)}</button></div>
       <div class="modal-body">
@@ -1900,6 +1956,29 @@
       <div class="modal-footer"><button class="btn btn-secondary" data-action="view-order" data-id="${esc(order.id)}">View order</button><button class="btn btn-primary" data-action="close-modal">Keep taking orders ${icon('arrowRight', 15)}</button></div>`);
   }
 
+  function showCustomerOrderSuccess(order) {
+    const number = invoiceOrderNumber(order.number);
+    showModal(`
+      <div class="modal-header"><div><h2>Order pakka ho gaya</h2><p>${number} kitchen ke liye taiyar hai.</p></div><button class="modal-close" data-action="close-modal" aria-label="Band karo">${icon('x', 18)}</button></div>
+      <div class="modal-body">
+        <div class="success-content">
+          <div class="success-icon">${icon('check', 32)}</div>
+          <h3>Parchi WhatsApp par bhejo</h3>
+          <p>Dukaan wale ko parchi chahiye. Neeche wala button dabao, WhatsApp khulega, parchi ki PDF saath judi hogi.</p>
+          <div class="success-order-summary"><div><span>${orderTypeLabel(order.orderType)} · ${esc(order.tableNo ? 'Table ' + order.tableNo : cleanReceiptText(order.customerName) || 'Customer')}</span><strong>${orderItemCount(order)} item · ${paymentLabel(order.paymentMethod)}</strong></div><div style="text-align:right"><span>Dena hai</span><strong>${money(order.total)}</strong></div></div>
+          <div class="success-print-actions">
+            <button class="btn btn-whatsapp btn-lg" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="kitchen">${whatsappIcon(17)} Parchi bhejo</button>
+          </div>
+          <div class="success-print-actions">
+            <button class="btn btn-secondary" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="bill">${whatsappIcon(15)} Bill bhejo</button>
+            <button class="btn btn-secondary" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen">${icon('printer', 15)} Print karo</button>
+          </div>
+          <p class="share-hint">Aapka order isi phone mein save hai. Dukaan ke phone par apne aap nahi jata - parchi WhatsApp se hi pahunchti hai.</p>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary" data-action="close-modal">Naya order lo ${icon('arrowRight', 15)}</button></div>`);
+  }
+
   function orderDetailHtml(order) {
     const canEdit = !isDayClosed(order.dayKey);
     const canEditPayment = !isDayClosed(order.dayKey) && order.status !== 'cancelled';
@@ -1907,7 +1986,7 @@
       <div class="detail-order-top"><div><div class="detail-order-number">${invoiceOrderNumber(order.number)}</div><div class="table-secondary">${esc(order.invoiceNo)}</div></div>${statusChip(order.status)}</div>
       <div class="detail-meta-grid">
         <div class="detail-meta-box"><span>Order type</span><strong>${orderTypeLabel(order.orderType)}</strong></div>
-        <div class="detail-meta-box"><span>Table / customer</span><strong>${order.tableNo ? `Table ${esc(order.tableNo)}` : order.customerName ? esc(order.customerName) : 'Walk-in'}</strong></div>
+        <div class="detail-meta-box"><span>Table / customer</span><strong>${order.tableNo ? `Table ${esc(order.tableNo)}` : order.customerName ? esc(order.customerName) : 'Seedha aaya'}</strong></div>
         <div class="detail-meta-box"><span>Created</span><strong>${formatDateTime(order.createdAt)}</strong></div>
       </div>
       <div class="detail-items">${order.items.map(item => `<div class="detail-item"><span class="detail-item-name">${esc(item.name)}</span><span class="detail-item-qty">${item.qty} × ${money(item.price)}</span><span class="detail-item-total">${money(item.price * item.qty)}</span></div>`).join('')}</div>
@@ -1916,9 +1995,9 @@
         ${order.discount ? `<div class="total-row"><span>Discount</span><strong>− ${money(order.discount)}</strong></div>` : ''}
         ${order.taxRate ? `<div class="total-row"><span>GST / tax (${order.taxRate}%)</span><strong>${money(order.tax)}</strong></div>` : ''}
         <div class="total-row grand-total"><span>Total</span><strong>${money(order.total)}</strong></div>
-        <div class="total-row" style="margin-top:10px"><span>${order.status === 'delivered' ? 'Paid by' : order.status === 'cancelled' ? 'Payment' : 'To collect by'}</span><strong>${paymentLabel(order.paymentMethod)}</strong></div>
+        <div class="total-row" style="margin-top:10px"><span>${order.status === 'delivered' ? 'Paisa diya' : order.status === 'cancelled' ? 'Paisa' : 'Lena hai'}</span><strong>${paymentLabel(order.paymentMethod)}</strong></div>
       </div>
-      ${canEditPayment ? `<div class="payment-section" style="margin-top:16px"><span class="field-label">${order.status === 'delivered' ? 'Payment received by — correct if needed' : 'Payment at handover'}</span><div class="payment-options">${paymentOptionsHtml(order.paymentMethod, 'change-order-payment', order.id)}</div></div>` : ''}
+      ${canEditPayment ? `<div class="payment-section" style="margin-top:16px"><span class="field-label">${order.status === 'delivered' ? 'Payment received by — correct if needed' : 'Dete waqt paisa'}</span><div class="payment-options">${paymentOptionsHtml(order.paymentMethod, 'change-order-payment', order.id)}</div></div>` : ''}
       ${order.note ? `<div class="notice notice-amber" style="margin-top:16px">${icon('note', 16)}<div><strong>Kitchen note</strong><br>${esc(order.note)}</div></div>` : ''}
       ${order.status === 'cancelled' && order.cancelReason ? `<div class="notice notice-red" style="margin-top:16px">${icon('info', 16)}<div><strong>Cancellation reason</strong><br>${esc(order.cancelReason)}</div></div>` : ''}
       <div class="detail-timeline">
@@ -1979,7 +2058,7 @@
     confirmDialog({
       title: `Cancel order ${invoiceOrderNumber(order.number)}?`,
       message: 'This order will stay in history as cancelled and will not be included in sales or payments.',
-      confirmLabel: 'Cancel this order',
+      confirmLabel: 'Order cancel karo',
       danger: true,
       extraHtml: `<div class="field" style="margin-top:15px"><label for="cancelReason">Reason <span style="font-weight:400">(optional)</span></label><textarea id="cancelReason" class="textarea" placeholder="Customer cancelled, item unavailable…" maxlength="300"></textarea></div>`,
       onConfirm: (values = {}) => {
@@ -2078,7 +2157,7 @@
     saveState();
     renderAll();
     showDayClosedModal(dateKey);
-    toast(`${dateKey === todayKey() ? 'Today' : shortDate(dateKey)} closed. ${money(snapshot.sales)} saved in daily history.`, 'success');
+    toast(`${dateKey === todayKey() ? 'Aaj' : shortDate(dateKey)} closed. ${money(snapshot.sales)} saved in daily history.`, 'success');
   }
 
   function showDayClosedModal(dateKey) {
@@ -2100,7 +2179,7 @@
     confirmDialog({
       title: `Reopen ${dateKey === todayKey() ? 'today\'s counter' : shortDate(dateKey)}?`,
       message: 'Reopening allows new orders and order changes for this business day. The previous closing total stays in its history.',
-      confirmLabel: 'Reopen day',
+      confirmLabel: 'Din kholo',
       onConfirm: () => {
         reopenDayRecord(dateKey);
         renderAll();
@@ -2164,9 +2243,9 @@
         <div class="receipt-order-label">Order number</div>
         <div class="receipt-big-order">${invoiceOrderNumber(order.number)}</div>
         <div class="receipt-info">
-          ${receiptInfoRow('Date', receiptText(prettyDate(order.dayKey, false, true)))}
-          ${receiptInfoRow('Time', formatTime(order.createdAt))}
-          ${receiptInfoRow('Order type', orderTypeLabel(order.orderType).toUpperCase())}
+          ${receiptInfoRow('Tareekh', receiptText(prettyDate(order.dayKey, false, true)))}
+          ${receiptInfoRow('Samay', formatTime(order.createdAt))}
+          ${receiptInfoRow('Order ka type', orderTypeLabel(order.orderType).toUpperCase())}
           ${locationRows.join('')}
         </div>
         <div class="receipt-rule"></div>
@@ -2190,7 +2269,7 @@
   }
 
   function billReceiptInner(order) {
-    const statusLine = order.status === 'delivered' ? 'PAID · THANK YOU' : order.status === 'cancelled' ? 'CANCELLED · DO NOT PAY' : 'PAYMENT DUE ON DELIVERY';
+    const statusLine = order.status === 'delivered' ? 'PAID · THANK YOU' : order.status === 'cancelled' ? 'CANCELLED · DO NOT PAY' : 'PAISA DELIVERY PAR';
     const customerRows = [];
     if (order.tableNo) customerRows.push(receiptInfoRow('Table', receiptText(order.tableNo)));
     if (order.customerName) customerRows.push(receiptInfoRow('Customer', receiptText(order.customerName)));
@@ -2202,9 +2281,9 @@
         <div class="receipt-rule receipt-rule-strong"></div>
         <div class="receipt-info">
           ${receiptInfoRow('Order', invoiceOrderNumber(order.number))}
-          ${receiptInfoRow('Date', receiptText(prettyDate(order.dayKey, false, true)))}
-          ${receiptInfoRow('Time', formatTime(order.createdAt))}
-          ${receiptInfoRow('Order type', orderTypeLabel(order.orderType))}
+          ${receiptInfoRow('Tareekh', receiptText(prettyDate(order.dayKey, false, true)))}
+          ${receiptInfoRow('Samay', formatTime(order.createdAt))}
+          ${receiptInfoRow('Order ka type', orderTypeLabel(order.orderType))}
           ${customerRows.join('')}
         </div>
         <div class="receipt-rule"></div>
@@ -2226,7 +2305,7 @@
         <div class="receipt-status">${statusLine}</div>
         ${order.note ? `<div class="receipt-note"><strong>Order note</strong><div>${receiptText(order.note)}</div></div>` : ''}
         <div class="receipt-rule"></div>
-        <div class="receipt-footer">${receiptText(state.settings.receiptFooter || 'Thank you!')}</div>
+        <div class="receipt-footer">${receiptText(state.settings.receiptFooter || 'Dhanyavaad!')}</div>
       </div>`;
   }
 
@@ -2247,8 +2326,8 @@
         <div class="receipt-sales-label">Total delivered sales</div>
         <div class="receipt-sales-value">${receiptMoney(summary.sales)}</div>
         <div class="receipt-info">
-          ${receiptInfoRow('Delivered orders', String(summary.orderCount))}
-          ${receiptInfoRow('Items sold', String(summary.itemCount))}
+          ${receiptInfoRow('De diye order', String(summary.orderCount))}
+          ${receiptInfoRow('Bike hue item', String(summary.itemCount))}
           ${receiptInfoRow('Average order', receiptMoney(summary.averageOrder))}
         </div>
         <div class="receipt-rule"></div>
@@ -2268,7 +2347,7 @@
         </div>
         ${summary.topProducts.length ? `<div class="receipt-rule"></div><div class="receipt-small-heading">Top products</div>${summary.topProducts.slice(0, 5).map(product => `<div class="receipt-total-line"><span>${product.qty} × ${receiptText(product.name)}</span><strong>${receiptMoney(product.sales)}</strong></div>`).join('')}` : ''}
         <div class="receipt-rule"></div>
-        <div class="receipt-status">${roundMoney(summary.payments.cash.amount + summary.payments.upi.amount + summary.payments.card.amount) === summary.sales ? 'PAYMENT TOTALS MATCH SALES' : 'CHECK PAYMENT TOTALS'}</div>
+        <div class="receipt-status">${roundMoney(summary.payments.cash.amount + summary.payments.upi.amount + summary.payments.card.amount) === summary.sales ? 'PAYMENT AUR SALE BARABAR' : 'PAYMENT CHECK KARO'}</div>
         <div class="receipt-footer">Keep this slip for your daily accounts.</div>
       </div>`;
   }
@@ -2343,25 +2422,25 @@
       lines.push({ text: cafeName, align: 'center', bold: true, double: true });
       lines.push({ text: 'KITCHEN PARCHI', align: 'center', bold: true });
       lines.push(thermalRule());
-      lines.push({ text: 'ORDER NUMBER', align: 'center', small: true, bold: true });
+      lines.push({ text: 'ORDER NO.', align: 'center', small: true, bold: true });
       lines.push({ text: invoiceOrderNumber(order.number), align: 'center', bold: true, double: true });
-      lines.push(thermalRow('Date', prettyDate(order.dayKey, false, true)));
-      lines.push(thermalRow('Time', formatTime(order.createdAt)));
-      lines.push(thermalRow('Order type', orderTypeLabel(order.orderType).toUpperCase()));
+      lines.push(thermalRow('Tareekh', prettyDate(order.dayKey, false, true)));
+      lines.push(thermalRow('Samay', formatTime(order.createdAt)));
+      lines.push(thermalRow('Order ka type', orderTypeLabel(order.orderType).toUpperCase()));
       if (order.tableNo) lines.push(thermalRow('Table', thermalText(order.tableNo)));
       if (order.customerName) lines.push(thermalRow('Customer', thermalText(order.customerName)));
       lines.push(thermalRule());
-      lines.push({ text: state.settings.kitchenShowPrices ? 'QTY  ITEM                         AMOUNT' : 'QTY  ITEM', bold: true, small: true });
+      lines.push({ text: state.settings.kitchenShowPrices ? 'NAGAR  ITEM                      RUPAYE' : 'NAGAR  ITEM', bold: true, small: true });
       order.items.forEach(item => {
         if (state.settings.kitchenShowPrices) lines.push(thermalRow(`${item.qty} x ${thermalText(item.name)}`, thermalMoney(item.price * item.qty), false));
         else lines.push({ text: `${item.qty} x ${thermalText(item.name)}`, bold: true });
       });
       lines.push(thermalRule());
-      lines.push(thermalRow('Total items', String(orderItemCount(order)), false, true));
+      lines.push(thermalRow('Total item', String(orderItemCount(order)), false, true));
       if (state.settings.kitchenShowPrices) lines.push({ text: `TOTAL  ${thermalMoney(order.total)}`, align: 'center', bold: true, double: true });
       if (order.note) lines.push({ text: `NOTE: ${thermalText(order.note)}`, bold: true });
       lines.push(thermalRule());
-      lines.push({ text: 'PLEASE PREPARE FRESH', align: 'center', bold: true });
+      lines.push({ text: 'TAZA BANAO', align: 'center', bold: true });
       lines.push({ text: order.invoiceNo, align: 'center', small: true });
       return lines;
     }
@@ -2375,28 +2454,28 @@
     lines.push({ text: `Bill no. ${order.invoiceNo}`, align: 'center', small: true });
     lines.push(thermalRule());
     lines.push(thermalRow('Order', invoiceOrderNumber(order.number)));
-    lines.push(thermalRow('Date', prettyDate(order.dayKey, false, true)));
-    lines.push(thermalRow('Time', formatTime(order.createdAt)));
-    lines.push(thermalRow('Order type', orderTypeLabel(order.orderType)));
+    lines.push(thermalRow('Tareekh', prettyDate(order.dayKey, false, true)));
+    lines.push(thermalRow('Samay', formatTime(order.createdAt)));
+    lines.push(thermalRow('Order ka type', orderTypeLabel(order.orderType)));
     if (order.tableNo) lines.push(thermalRow('Table', thermalText(order.tableNo)));
     if (order.customerName) lines.push(thermalRow('Customer', thermalText(order.customerName)));
     lines.push(thermalRule());
-    lines.push({ text: 'ITEM & QUANTITY', bold: true, small: true });
+    lines.push({ text: 'ITEM AUR NAGAR', bold: true, small: true });
     order.items.forEach(item => {
       lines.push({ text: thermalText(item.name), bold: true });
       lines.push(thermalRow(`${item.qty} x ${thermalMoney(item.price)}`, thermalMoney(item.price * item.qty)));
     });
     lines.push(thermalRule());
     lines.push(thermalRow(`Subtotal (${orderItemCount(order)} items)`, thermalMoney(order.subtotal)));
-    if (order.discount) lines.push(thermalRow('Discount', `-${thermalMoney(order.discount)}`));
+    if (order.discount) lines.push(thermalRow('Chhoot', `-${thermalMoney(order.discount)}`));
     if (order.taxRate) lines.push(thermalRow(`GST / tax ${order.taxRate}%`, thermalMoney(order.tax)));
     lines.push({ text: `TOTAL  ${thermalMoney(order.total)}`, align: 'center', bold: true, double: true });
-    lines.push(thermalRow('Payment', paymentLabel(order.paymentMethod), false));
-    const statusText = order.status === 'delivered' ? 'PAID - THANK YOU' : order.status === 'cancelled' ? 'CANCELLED - DO NOT PAY' : 'PAYMENT DUE ON DELIVERY';
+    lines.push(thermalRow('Paisa', paymentLabel(order.paymentMethod), false));
+    const statusText = order.status === 'delivered' ? 'PAISA MILA - DHANYAVAAD' : order.status === 'cancelled' ? 'CANCEL - PAISA MAT DO' : 'PAISA DELIVERY PAR';
     lines.push({ text: statusText, align: 'center', bold: true });
     if (order.note) lines.push({ text: `NOTE: ${thermalText(order.note)}` });
     lines.push(thermalRule());
-    lines.push({ text: thermalText(state.settings.receiptFooter || 'Thank you!'), align: 'center' });
+    lines.push({ text: thermalText(state.settings.receiptFooter || 'Dhanyavaad!'), align: 'center' });
     return lines;
   }
 
@@ -2405,27 +2484,27 @@
     const day = getDayRecord(dateKey);
     return [
       { text: thermalText(state.settings.cafeName).toUpperCase(), align: 'center', bold: true, double: true },
-      { text: 'DAY CLOSING SUMMARY', align: 'center', bold: true },
+      { text: 'DIN KA HISAAB', align: 'center', bold: true },
       { text: thermalText(prettyDate(dateKey)), align: 'center', small: true },
       thermalRule(),
-      { text: 'TOTAL DELIVERED SALES', align: 'center', small: true },
+      { text: 'TOTAL SALE', align: 'center', small: true },
       { text: thermalMoney(summary.sales), align: 'center', bold: true, double: true },
-      thermalRow('Delivered orders', String(summary.orderCount), false),
-      thermalRow('Items sold', String(summary.itemCount), false),
+      thermalRow('De diye order', String(summary.orderCount), false),
+      thermalRow('Bike hue item', String(summary.itemCount), false),
       thermalRow('Average order', thermalMoney(summary.averageOrder)),
       thermalRule(),
-      { text: 'PAYMENTS RECEIVED', align: 'center', bold: true, small: true },
+      { text: 'MILA PAISA', align: 'center', bold: true, small: true },
       thermalRow('Cash', thermalMoney(summary.payments.cash.amount)),
       thermalRow('UPI', thermalMoney(summary.payments.upi.amount)),
       thermalRow('Card', thermalMoney(summary.payments.card.amount)),
       thermalRule(),
       thermalRow('Item subtotal', thermalMoney(summary.subtotal)),
-      thermalRow('Discounts', `-${thermalMoney(summary.discount)}`),
+      thermalRow('Chhoot', `-${thermalMoney(summary.discount)}`),
       thermalRow('GST / tax', thermalMoney(summary.tax)),
-      thermalRow('Cancelled orders', String(summary.cancelledCount)),
-      thermalRow('Active orders', String(summary.activeCount)),
+      thermalRow('Cancel hue order', String(summary.cancelledCount)),
+      thermalRow('Chalu order', String(summary.activeCount)),
       thermalRule(),
-      { text: 'Keep this slip for your daily accounts.', align: 'center', small: true },
+      { text: 'Yeh parchi roz ke hisaab ke liye rakho.', align: 'center', small: true },
       { text: day?.closedAt ? `Closed ${formatTime(day.closedAt)}` : `Generated ${formatTime(new Date().toISOString())}`, align: 'center', small: true }
     ];
   }
@@ -2433,7 +2512,7 @@
   function thermalTestLines() {
     return [
       { text: thermalText(state.settings.cafeName).toUpperCase(), align: 'center', bold: true, double: true },
-      { text: 'DIRECT THERMAL PRINTER TEST', align: 'center', bold: true },
+      { text: 'PRINTER TEST', align: 'center', bold: true },
       { text: `${state.settings.printerWidth}mm paper`, align: 'center', small: true },
       thermalRule(),
       { text: 'Masala Chai', bold: true },
@@ -2442,7 +2521,7 @@
       thermalRow(`1 x ${thermalMoney(70)}`, thermalMoney(70)),
       thermalRule(),
       { text: `TOTAL  ${thermalMoney(110)}`, align: 'center', bold: true, double: true },
-      { text: 'If this is clear, direct thermal printing is ready.', align: 'center', small: true }
+      { text: 'Yeh saaf aaya to seedha print taiyar hai.', align: 'center', small: true }
     ];
   }
 
@@ -2521,7 +2600,7 @@
 
   function openThermalPdf(id, type, width, download = false) {
     const order = getReceiptOrder(id);
-    if (!order) return toast('Order not found.', 'error');
+    if (!order) return toast('Order nahi mila.', 'error');
     const lines = thermalLinesFor(order, type);
     const filename = `${safeFileName(state.settings.cafeName)}-${type === 'bill' ? 'bill' : 'parchi'}-${width}mm-${order.number}.pdf`;
     if (download) {
@@ -2543,13 +2622,20 @@
   }
 
   /* Share the parchi or the bill on WhatsApp. No printer needed. */
+  function shopWhatsAppNumber() {
+    const raw = String(state.settings.whatsapp || state.settings.phone || '').replace(/[^\d]/g, '');
+    if (raw.length === 10) return '91' + raw;
+    if (raw.length > 10) return raw;
+    return '';
+  }
+
   function shareMessageFor(order, type) {
     const cafe = cleanReceiptText(state.settings.cafeName) || 'Counter';
     const number = invoiceOrderNumber(order.number);
     if (type === 'bill') {
       return `${cafe}: bill ${number} - ${orderItemCount(order)} item${orderItemCount(order) === 1 ? '' : 's'}, total ${thermalMoney(order.total)} (${paymentLabel(order.paymentMethod)}). Bill PDF attached.`;
     }
-    const where = order.tableNo ? `Table ${order.tableNo}` : cleanReceiptText(order.customerName) || 'Walk-in';
+    const where = order.tableNo ? `Table ${order.tableNo}` : cleanReceiptText(order.customerName) || 'Seedha aaya';
     const items = order.items.map(item => `${item.qty} x ${cleanReceiptText(item.name)}`).join(', ');
     const note = order.note ? ` Note: ${cleanReceiptText(order.note)}.` : '';
     return `${cafe}: kitchen parchi ${number} - ${where} - ${items}.${note} PDF attached.`;
@@ -2558,7 +2644,7 @@
   async function shareOnWhatsApp(id, type = 'bill') {
     const kind = type === 'bill' ? 'bill' : 'kitchen';
     const order = getReceiptOrder(id);
-    if (!order) return toast('Order not found.', 'error');
+    if (!order) return toast('Order nahi mila.', 'error');
     if (!window.ThermalPrinter || typeof ThermalPrinter.buildPdfBlob !== 'function') return toast('PDF maker load nahi hua. Page reload karein.', 'error');
     const width = String(state.settings.printerWidth) === '58' ? '58' : '80';
     const filename = `${safeFileName(state.settings.cafeName)}-${kind === 'bill' ? 'bill' : 'parchi'}-${width}mm-${order.number}.pdf`;
@@ -2588,7 +2674,8 @@
 
     ThermalPrinter.downloadPdf(lines, width, filename);
     const message = `${text}\n\nPDF file: ${filename} - phone ke Downloads folder me save hui hai. WhatsApp me attach karke bhej dein.`;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    const shopNumber = shopWhatsAppNumber();
+    const waUrl = `https://wa.me/${shopNumber}?text=${encodeURIComponent(message)}`;
     const popup = window.open(waUrl, '_blank');
     if (!popup) window.location.href = waUrl;
     toast('PDF download ho gayi. WhatsApp me attach karke bhej dein.', 'info');
@@ -2651,7 +2738,7 @@
 
   async function printOrder(id, type = 'kitchen', width = null, forceBrowser = false) {
     const order = getReceiptOrder(id);
-    if (!order) return toast('Order not found.', 'error');
+    if (!order) return toast('Order nahi mila.', 'error');
     const paperWidth = String(width || state.settings.printerWidth) === '58' ? '58' : '80';
     if (!forceBrowser && directPrinterIsReady()) {
       try {
@@ -2689,7 +2776,7 @@
 
   function openReceiptPreview(id, type = 'bill') {
     const order = getReceiptOrder(id);
-    if (!order) return toast('Order not found.', 'error');
+    if (!order) return toast('Order nahi mila.', 'error');
     ui.receiptPreviewOrderId = id;
     ui.receiptPreviewType = type === 'kitchen' ? 'kitchen' : 'bill';
     ui.receiptPreviewWidth = state.settings.printerWidth === '58' ? '58' : '80';
@@ -2725,7 +2812,7 @@
         <div class="notice receipt-print-help">${icon('info', 16)}<span>${directPrinterIsReady() ? `<strong>Direct thermal printer connected hai.</strong> Print button seedha ${width}mm parchi bhejega; A4 nahi khulega.` : mobilePdfMode ? `<strong>Mobile exact-size PDF mode on hai.</strong> A4 print ke bajay ${width}mm PDF khulegi. Usse Actual size / 100% par print karein.` : `In the print dialog: choose your thermal printer, set paper to <strong>${width}mm</strong>, scale to <strong>100%</strong>, margins to <strong>None</strong>, and turn off <strong>Headers and footers</strong>. A4 aaye to neeche exact-size PDF use karein.`}</span></div>
         <div class="receipt-pdf-actions"><button class="btn btn-secondary" data-action="open-thermal-pdf" data-id="${esc(order.id)}" data-type="${type}" data-width="${width}">${icon('file', 15)} Open ${width}mm PDF</button><button class="btn btn-secondary" data-action="download-thermal-pdf" data-id="${esc(order.id)}" data-type="${type}" data-width="${width}">${icon('download', 15)} Download PDF</button>${directPrinterIsReady() ? `<button class="text-button" data-action="browser-print-order" data-id="${esc(order.id)}" data-type="${type}" data-width="${width}">Use browser print instead</button>` : ''}</div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-action="close-modal">Close</button><button class="btn btn-primary" data-action="print-order" data-id="${esc(order.id)}" data-type="${type}" data-width="${width}">${icon('printer', 16)} ${directPrinterIsReady() ? 'Direct print' : mobilePdfMode ? 'Open' : 'Print'} ${type === 'bill' ? 'bill' : 'parchi'}${mobilePdfMode ? ` PDF` : ''}</button></div>`, 'wide');
+      <div class="modal-footer"><button class="btn btn-secondary" data-action="close-modal">Close</button><button class="btn btn-primary" data-action="print-order" data-id="${esc(order.id)}" data-type="${type}" data-width="${width}">${icon('printer', 16)} ${directPrinterIsReady() ? 'Seedha print' : mobilePdfMode ? 'Khula' : 'Print'} ${type === 'bill' ? 'bill' : 'parchi'}${mobilePdfMode ? ` PDF` : ''}</button></div>`, 'wide');
   }
 
   /* CSV and backup export */
@@ -2756,7 +2843,7 @@
   }
 
   function ordersCsvContent(orders) {
-    const lines = [csvRow(['Invoice', 'Order', 'Business date', 'Time', 'Status', 'Type', 'Table', 'Customer', 'Items', 'Item count', 'Payment', 'Subtotal', 'Discount', 'Tax', 'Total', 'Created at', 'Delivered at'])];
+    const lines = [csvRow(['Invoice', 'Order', 'Kaam ki tareekh', 'Samay', 'Status', 'Type', 'Table', 'Customer', 'Item', 'Item count', 'Paisa', 'Subtotal', 'Chhoot', 'Tax', 'Total', 'Created at', 'Delivered at'])];
     orders.forEach(order => lines.push(csvRow([
       order.invoiceNo, invoiceOrderNumber(order.number), order.dayKey, formatTime(order.createdAt), statusLabel(order.status), orderTypeLabel(order.orderType),
       order.tableNo, order.customerName, order.items.map(item => `${item.qty} x ${item.name}`).join('; '), orderItemCount(order), paymentLabel(order.paymentMethod),
@@ -2767,16 +2854,16 @@
 
   function exportHistoryCsv() {
     const orders = historyOrders();
-    if (!orders.length) return toast('There are no matching orders to export.', 'info');
+    if (!orders.length) return toast('Export karne layak koi order nahi.', 'info');
     downloadFile(`${safeFileName(state.settings.cafeName)}-orders-${todayKey()}.csv`, ordersCsvContent(orders));
     toast(`${orders.length} orders exported to CSV.`, 'success');
   }
 
   function exportAllOrdersCsv() {
     const orders = [...state.orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    if (!orders.length) return toast('No orders have been saved yet.', 'info');
+    if (!orders.length) return toast('Abhi koi order save nahi hua.', 'info');
     downloadFile(`${safeFileName(state.settings.cafeName)}-all-orders-${todayKey()}.csv`, ordersCsvContent(orders));
-    toast('All order records exported.', 'success');
+    toast('Saare order export ho gaye.', 'success');
   }
 
   function exportDayCsv(dateKey) {
@@ -2784,23 +2871,23 @@
     const summary = summarizeDay(dateKey);
     const day = getDayRecord(dateKey);
     const lines = [
-      csvRow([state.settings.cafeName, 'Daily sales summary']),
-      csvRow(['Business day', dateKey]),
-      csvRow(['Status', isDayClosed(dateKey) ? 'Closed' : 'Open']),
+      csvRow([state.settings.cafeName, 'Roz ki sale ka summary']),
+      csvRow(['Kaam ka din', dateKey]),
+      csvRow(['Status', isDayClosed(dateKey) ? 'Band' : 'Khula']),
       csvRow(['Closed at', day?.closedAt || '']),
-      csvRow(['Delivered sales', summary.sales]),
-      csvRow(['Delivered orders', summary.orderCount]),
-      csvRow(['Items sold', summary.itemCount]),
+      csvRow(['Delivery wali sale', summary.sales]),
+      csvRow(['De diye order', summary.orderCount]),
+      csvRow(['Bike hue item', summary.itemCount]),
       csvRow(['Average order', summary.averageOrder]),
       csvRow(['Cash', summary.payments.cash.amount]),
       csvRow(['UPI', summary.payments.upi.amount]),
       csvRow(['Card', summary.payments.card.amount]),
-      csvRow(['Discounts', summary.discount]),
+      csvRow(['Chhoot', summary.discount]),
       csvRow(['GST / tax', summary.tax]),
-      csvRow(['Cancelled orders', summary.cancelledCount]),
-      csvRow(['Active orders', summary.activeCount]),
+      csvRow(['Cancel hue order', summary.cancelledCount]),
+      csvRow(['Chalu order', summary.activeCount]),
       '',
-      csvRow(['Order', 'Time', 'Status', 'Type', 'Table / customer', 'Items', 'Payment', 'Total'])
+      csvRow(['Order', 'Samay', 'Status', 'Type', 'Table / customer', 'Item', 'Paisa', 'Total'])
     ];
     summary.orders.slice().sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)).forEach(order => lines.push(csvRow([
       invoiceOrderNumber(order.number), formatTime(order.createdAt), statusLabel(order.status), orderTypeLabel(order.orderType),
@@ -2815,16 +2902,16 @@
     const summary = summarizeMonth(monthKey);
     const lines = [
       csvRow([state.settings.cafeName, 'Monthly sales summary']),
-      csvRow(['Month', monthLabel(monthKey)]),
-      csvRow(['Total sales', summary.sales]),
-      csvRow(['Delivered orders', summary.orderCount]),
-      csvRow(['Items sold', summary.itemCount]),
+      csvRow(['Mahina', monthLabel(monthKey)]),
+      csvRow(['Total sale', summary.sales]),
+      csvRow(['De diye order', summary.orderCount]),
+      csvRow(['Bike hue item', summary.itemCount]),
       csvRow(['Average order', summary.averageOrder]),
       '',
-      csvRow(['Date', 'Day', 'Day status', 'Delivered orders', 'Items sold', 'Cash', 'UPI', 'Card', 'Discounts', 'Tax', 'Total sales'])
+      csvRow(['Tareekh', 'Din', 'Din ka status', 'De diye order', 'Bike hue item', 'Cash', 'UPI', 'Card', 'Chhoot', 'Tax', 'Total sale'])
     ];
     summary.rows.forEach(row => lines.push(csvRow([
-      row.dateKey, dateFromKey(row.dateKey).toLocaleDateString('en-IN', { weekday: 'long' }), isDayClosed(row.dateKey) ? 'Closed' : 'Open',
+      row.dateKey, dateFromKey(row.dateKey).toLocaleDateString('en-IN', { weekday: 'long' }), isDayClosed(row.dateKey) ? 'Band' : 'Khula',
       row.orderCount, row.itemCount, row.payments.cash.amount, row.payments.upi.amount, row.payments.card.amount, row.discount, row.tax, row.sales
     ])));
     const monthOrders = state.orders.filter(order => order.dayKey.startsWith(monthKey)).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
@@ -2873,12 +2960,12 @@
               return toast('Restore could not be saved. The current records were kept. Check browser storage and retry.', 'error');
             }
             ui.printAfterSave = state.settings.autoPrintKitchen;
-            ui.category = 'All items';
+            ui.category = 'Saare item';
             ui.historyDate = 'today';
             ui.historyStatus = 'all';
             ui.search = '';
             navigate('new-order');
-            toast('Backup restored successfully.', 'success');
+            toast('Backup wapas aa gaya.', 'success');
           }
         });
       } catch (error) {
@@ -2946,7 +3033,7 @@
       case 'cart-qty': changeCartQuantity(id, Number(target.dataset.delta)); break;
       case 'clear-cart':
         if (!state.draft.items.length) return;
-        confirmDialog({ title: 'Clear this order?', message: 'All items in the current draft will be removed. Confirmed orders in history will not change.', confirmLabel: 'Clear order', danger: true, onConfirm: () => { state.draft = defaultDraft(); ui.extrasOpen = false; saveState(); renderProductArea(); renderCart(); toast('Current order cleared.', 'success'); } });
+        confirmDialog({ title: 'Order khali karna hai?', message: 'All items in the current draft will be removed. Confirmed orders in history will not change.', confirmLabel: 'Order khali karo', danger: true, onConfirm: () => { state.draft = defaultDraft(); ui.extrasOpen = false; saveState(); renderProductArea(); renderCart(); toast('Order khali ho gaya.', 'success'); } });
         break;
       case 'set-order-type': state.draft.orderType = value === 'takeaway' ? 'takeaway' : 'dine-in'; saveState(); renderCart(); break;
       case 'set-payment': state.draft.paymentMethod = value; saveState(); renderCart(); break;
@@ -3106,7 +3193,7 @@
       event.preventDefault();
       document.getElementById('productSearch')?.focus();
     }
-    if (event.key === 'Tab' && document.getElementById('modalRoot').children.length) {
+    if (event.key === 'Table' && document.getElementById('modalRoot').children.length) {
       const modal = document.querySelector('.modal');
       const focusable = [...modal.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]')].filter(element => element.offsetParent !== null);
       if (!focusable.length) return;
@@ -3116,6 +3203,8 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
+
+  window.addEventListener('hashchange', () => location.reload());
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
@@ -3142,6 +3231,7 @@
     });
   }
 
+  if (PANEL === 'admin') ui.view = 'orders';
   renderAll();
   if (window.ThermalPrinter && state.settings.directPrintEnabled) {
     ThermalPrinter.restoreSavedPrinter(state.settings.directBaudRate).then(status => {

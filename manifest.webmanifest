@@ -1,7 +1,7 @@
 {
-  "name": "Counter — Cafe Billing",
-  "short_name": "Counter",
-  "description": "Mobile-friendly cafe billing, kitchen parchi, and daily and monthly sales reports.",
+  "name": "Aarohi Veg Momo — Order aur Bill",
+  "short_name": "Aarohi Momo",
+  "description": "Aarohi Veg Momo ka order aur bill system - parchi WhatsApp par.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
