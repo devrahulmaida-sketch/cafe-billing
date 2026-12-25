@@ -55,7 +55,7 @@
       pickItems: 'Pehle kuch item add karo.', nameNeeded: 'Naam likho, counter par bulane ke liye.',
       phoneBad: 'Phone 10 digit ka hona chahiye.', qtyLimit: 'Ek item max 20.',
       footer: 'Order counter par pickup ke liye hai. Paisa counter par ya UPI se.',
-      closedNote: 'Dukaan band hone par order nahi le sakte.'
+      closedNote: 'Dukaan band hone par order nahi le sakte.', menuTitle: 'Menu aur order'
     },
     hi: {
       open: 'खुला है', closed: 'बंद है',
@@ -98,7 +98,7 @@
       pickItems: 'पहले कुछ आइटम जोड़ो।', nameNeeded: 'नाम लिखो, काउंटर पर बुलाने के लिए।',
       phoneBad: 'फ़ोन 10 अंकों का होना चाहिए।', qtyLimit: 'एक आइटम max 20।',
       footer: 'ऑर्डर काउंटर पर पिकअप के लिए है। पैसा काउंटर पर या UPI से।',
-      closedNote: 'दुकान बंद होने पर ऑर्डर नहीं ले सकते।'
+      closedNote: 'दुकान बंद होने पर ऑर्डर नहीं ले सकते।', menuTitle: 'मेन्यू और ऑर्डर'
     },
     en: {
       open: 'Open now', closed: 'Closed',
@@ -141,7 +141,7 @@
       pickItems: 'Add something first.', nameNeeded: 'Add your name so the counter can call you.',
       phoneBad: 'Phone should be 10 digits.', qtyLimit: 'Max 20 of one item.',
       footer: 'Orders are for pickup at the counter. Pay by cash or UPI.',
-      closedNote: 'Orders are off while the shop is closed.'
+      closedNote: 'Orders are off while the shop is closed.', menuTitle: 'Menu and ordering'
     }
   };
 
@@ -442,7 +442,9 @@
         : '<div class="item-why">' + icon('alert', 12) + esc(t('awaitingRate')) + '</div>';
     }
     var action = '';
-    if (ok) {
+    if (ok && !isOpen()) {
+      action = '<button type="button" class="add" disabled title="' + esc(t('closedNote')) + '">' + esc(t('closedTitle')) + '</button>';
+    } else if (ok) {
       action = qty > 0
         ? '<div class="stepper"><button type="button" data-action="dec" data-id="' + esc(item.id) + '" aria-label="' + esc(t('removed')) + '">−</button>' +
           '<span class="qty">' + qty + '</span>' +
@@ -452,7 +454,7 @@
     return '<article class="item' + (ok ? '' : ' out') + '" data-item="' + esc(item.id) + '">' +
       '<div class="item-tile" aria-hidden="true">' + esc(item.icon || '🥟') + '</div>' +
       '<div class="item-body"><h3 class="item-name">' + esc(itemName(item)) + '</h3>' +
-        '<div class="item-price">' + money(item.price) + (ok ? '' : '<small>' + esc(catName(item.category || '')) + '</small>') + '</div>' +
+        (Number(item.price) > 0 ? '<div class="item-price">' + money(item.price) + (ok ? '' : '<small>' + esc(catName(item.category || '')) + '</small>') + '</div>' : '') +
         why +
       '</div>' +
       '<div class="item-action">' + action + '</div>' +
@@ -494,7 +496,7 @@
 
   function cartbarHtml() {
     var totals = cartTotals();
-    if (!totals.count || state.view !== 'menu') return '<div class="cartbar" id="cartbar"><div class="cartbar-inner"></div></div>';
+    if (!totals.count || state.view !== 'menu' || !isOpen()) return '<div class="cartbar" id="cartbar"><div class="cartbar-inner"></div></div>';
     return '<div class="cartbar show" id="cartbar"><div class="cartbar-inner">' +
       '<div class="cartbar-text"><div class="cartbar-count">' + totals.count + ' ' + esc(totals.count === 1 ? t('item') : t('items')) + '</div>' +
       '<div class="cartbar-total">' + money(totals.total) + '</div></div>' +
@@ -577,8 +579,7 @@
 
   function totalsHtml(totals) {
     return '<div class="totals">' +
-      '<div class="total-row"><span>' + esc(t('total')) + '</span><span>' + money(totals.total) + '</span></div>' +
-      '<div class="total-row grand"><span></span><span>' + money(totals.total) + '</span></div>' +
+      '<div class="total-row grand"><span>' + esc(t('total')) + '</span><span>' + money(totals.total) + '</span></div>' +
     '</div>';
   }
 
@@ -750,10 +751,10 @@
     if (cartbarHost) cartbarHost.innerHTML = cartbarHtml();
     if (sheetHost) sheetHost.innerHTML = sheetHtml();
     document.body.classList.toggle('sheet-open', !!state.sheet);
-    document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
+    document.documentElement.lang = state.lang === 'hi' ? 'hi' : state.lang === 'hinglish' ? 'hi-Latn' : 'en';
     document.title = state.view === 'status'
       ? (state.order && state.order.code ? 'Order ' + state.order.code + ' · ' : '') + ((state.settings && state.settings.cafe_name) || 'Aarohi Momos Cafe')
-      : ((state.settings && state.settings.cafe_name) || 'Aarohi Momos Cafe') + ' · ' + t('yourOrder');
+      : ((state.settings && state.settings.cafe_name) || 'Aarohi Momos Cafe') + ' · ' + t('menuTitle');
 
     if (focusId) {
       var again = document.getElementById(focusId);
