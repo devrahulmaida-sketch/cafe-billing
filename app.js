@@ -1178,7 +1178,7 @@
         <div class="order-actions">
           <button class="icon-button" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen" aria-label="Parchi print karo" title="Parchi print">${icon('printer', 16)}</button>
         <button class="icon-button" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="kitchen" aria-label="Parchi WhatsApp par bhejo" title="Parchi WhatsApp">${whatsappIcon(16)}</button>
-          ${closed ? '<span class="chip chip-neutral">Day closed</span>' : ready ?
+          ${closed ? '<span class="chip chip-neutral">Din band</span>' : ready ?
             `<button class="btn btn-green btn-sm" data-action="deliver-order" data-id="${esc(order.id)}">${icon('check', 14)} Delivered</button>` :
             `<button class="btn btn-primary btn-sm" data-action="ready-order" data-id="${esc(order.id)}">Ready ho gaya ${icon('arrowRight', 13)}</button>`}
         </div>
@@ -1375,8 +1375,8 @@
     if (closed) {
       return `<section class="card closing-card">
         <div class="closing-icon">${icon('lock', 21)}</div>
-        <h3>Today's counter is closed</h3>
-        <p>Closed at ${formatTime(day.closedAt)}. Your total of <strong>${money(summary.sales)}</strong> and ${summary.orderCount} delivered order${summary.orderCount === 1 ? '' : 's'} are saved in daily history.</p>
+        <h3>Aaj ka counter band hai</h3>
+        <p>${formatTime(day.closedAt)} par band hua. Aaj ka total <strong>${money(summary.sales)}</strong> aur ${summary.orderCount} de diye gaye order daily history mein save hain.</p>
         <div class="closing-actions">
           <button class="btn btn-primary" data-action="print-day" data-date="${today}">${icon('printer', 15)} Print closing slip</button>
           <button class="btn btn-secondary" data-action="reopen-day" data-date="${today}">Reopen day</button>
@@ -1895,12 +1895,12 @@
     const items = draftItemsDetailed();
     if (!items.length) return toast('Pehle koi item to daalo.', 'error');
     const invalidItem = items.find(item => !item.product.available);
-    if (invalidItem) return toast(`${invalidItem.product.name} is no longer available. Remove it from the order first.`, 'error');
+    if (invalidItem) return toast(`${invalidItem.product.name} ab available nahi hai. Pehle use order se hatao.`, 'error');
     const today = todayKey();
     if (isDayClosed(today)) {
       confirmDialog({
-        title: 'Today\'s counter is closed',
-        message: 'To take another order today, reopen this business day. The earlier closing record will remain in your history.',
+        title: 'Aaj ka counter band hai',
+        message: 'Aaj naya order lene ke liye din dobara kholna padega. Pehle ka closing record history mein rahega.',
         confirmLabel: 'Din kholo aur order pakka karo',
         onConfirm: () => {
           reopenDayRecord(today);
@@ -1920,8 +1920,11 @@
   }
 
   function createConfirmedOrder() {
+    if (ui.savingOrder) return;
     const items = draftItemsDetailed();
     if (!items.length) return;
+    ui.savingOrder = true;
+    setTimeout(() => { ui.savingOrder = false; }, 1500);
     const today = todayKey();
     const day = getDayRecord(today, true);
     const totals = draftTotals();
@@ -1977,7 +1980,7 @@
         status: 'new'
       }).catch(error => console.warn('order sync failed', error.message));
     }
-    toast(PANEL === 'customer' ? `Order ${order.code} taiyar hai - counter par QR dikhao.` : `Order ${invoiceOrderNumber(order.number)} pakka ho gaya aur kitchen ko chala gaya.`, 'success');
+    toast(PANEL === 'customer' ? `Order ${order.code} taiyar hai - counter par QR dikhao.` : `Order ${invoiceOrderNumber(order.number)} pakka ho gaya - kitchen mein chala gaya.`, 'success');
     if (ui.printAfterSave && PANEL !== 'customer') printOrder(order.id, 'kitchen');
   }
 
