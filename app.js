@@ -256,7 +256,7 @@
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return '';
     const minutes = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
-    if (minutes < 1) return 'Just now';
+    if (minutes < 1) return 'Abhi abhi';
     if (minutes < 60) return `${minutes} min ago`;
     const hours = Math.floor(minutes / 60);
     if (hours < 24) return `${hours} hr ago`;
@@ -980,8 +980,8 @@
       </div>
       <div class="cart-body">
         <div class="segmented" aria-label="Order type">
-          <button class="segment-button${state.draft.orderType === 'dine-in' ? ' active' : ''}" data-action="set-order-type" data-value="dine-in">${icon('utensils', 14)} Dine-in</button>
-          <button class="segment-button${state.draft.orderType === 'takeaway' ? ' active' : ''}" data-action="set-order-type" data-value="takeaway">${icon('bag', 14)} Takeaway</button>
+          <button class="segment-button${state.draft.orderType === 'dine-in' ? ' active' : ''}" data-action="set-order-type" data-value="dine-in">${icon('utensils', 14)} Dukaan par</button>
+          <button class="segment-button${state.draft.orderType === 'takeaway' ? ' active' : ''}" data-action="set-order-type" data-value="takeaway">${icon('bag', 14)} Parcel</button>
         </div>
         <div class="order-fields">
           <div class="field">
@@ -1194,20 +1194,20 @@
     return `
       <div class="stats-grid">
         ${statCard('Ban raha hai', String(preparing.length), 'cup', 'Abhi kitchen mein', 'amber')}
-        ${statCard('Ready to serve', String(ready.length), 'checkCircle', 'Dene ke liye taiyar', 'green')}
+        ${statCard('Dene ke liye taiyar', String(ready.length), 'checkCircle', 'Dene ke liye taiyar', 'green')}
         ${statCard('Khule order ki value', money(activeOrderValue()), 'wallet', 'Abhi sale mein nahi juda', 'blue')}
-        ${statCard('Aaj de diye', String(todaySummary.orderCount), 'bag', `${money(todaySummary.sales)} in today's sales`, '')}
+        ${statCard('Aaj de diye', String(todaySummary.orderCount), 'bag', `${money(todaySummary.sales)} aaj ki sale`, '')}
       </div>
       ${earlierActive.length ? `<div class="notice notice-amber" style="margin-bottom:15px">${icon('alert', 17)}<div><strong>${earlierActive.length} earlier order${earlierActive.length > 1 ? 's are' : ' is'} still open.</strong> Please deliver or cancel ${earlierActive.length > 1 ? 'them' : 'it'} so older day totals stay correct.</div></div>` : ''}
       <div class="kitchen-toolbar">
         <div class="tabs">
-          <button class="tab-button${ui.kitchenFilter === 'active' ? ' active' : ''}" data-action="set-kitchen-filter" data-value="active">Active orders <span class="tab-count">${active.length}</span></button>
-          <button class="tab-button${ui.kitchenFilter === 'delivered' ? ' active' : ''}" data-action="set-kitchen-filter" data-value="delivered">Delivered today <span class="tab-count">${deliveredToday.length}</span></button>
+          <button class="tab-button${ui.kitchenFilter === 'active' ? ' active' : ''}" data-action="set-kitchen-filter" data-value="active">Chalu order <span class="tab-count">${active.length}</span></button>
+          <button class="tab-button${ui.kitchenFilter === 'delivered' ? ' active' : ''}" data-action="set-kitchen-filter" data-value="delivered">Aaj de diye <span class="tab-count">${deliveredToday.length}</span></button>
         </div>
-        <div class="kitchen-legend">${icon('info', 14)} Sales update only after delivery</div>
+        <div class="kitchen-legend">${icon('info', 14)} Delivery ke baad hi sale judti hai</div>
       </div>
       ${ui.kitchenFilter === 'active' ? (
-        active.length ? `<div class="kitchen-columns">${kitchenColumn('Ban raha hai', preparing)}${kitchenColumn('Ready to serve', ready, true)}</div>` :
+        active.length ? `<div class="kitchen-columns">${kitchenColumn('Ban raha hai', preparing)}${kitchenColumn('Dene ke liye taiyar', ready, true)}</div>` :
         `<div class="card">${emptyState('checkCircle', 'Kitchen khali hai', 'No active orders right now. Take a new order whenever a customer arrives.', `<button class="btn btn-primary" data-action="navigate" data-view="new-order">${icon('plus', 16)} Take new order</button>`)}</div>`
       ) : (
         deliveredToday.length ? `<div class="card data-card">${desktopOrderTable(deliveredToday)}${mobileOrderList(deliveredToday)}</div>` :
@@ -1414,7 +1414,7 @@
               <div class="breakdown-row"><span>GST / tax collected</span><strong>${money(summary.tax)}</strong></div>
               <div class="breakdown-row"><span>Net sales</span><strong>${money(summary.sales)}</strong></div>
               <div class="breakdown-row"><span>Cancelled orders</span><strong>${summary.cancelledCount}</strong></div>
-              <div class="breakdown-row"><span>Active orders</span><strong>${summary.activeCount}</strong></div>
+              <div class="breakdown-row"><span>Chalu order</span><strong>${summary.activeCount}</strong></div>
             </div>
             <button class="btn btn-secondary btn-block" style="margin-top:13px" data-action="view-day" data-date="${today}">${icon('file', 15)} Open full day summary</button>
           </section>
@@ -1922,7 +1922,7 @@
     saveState();
     renderAll();
     showOrderSuccess(order);
-    toast(`Order ${invoiceOrderNumber(order.number)} confirmed and sent to the kitchen.`, 'success');
+    toast(`Order ${invoiceOrderNumber(order.number)} pakka ho gaya aur kitchen ko chala gaya.`, 'success');
     if (ui.printAfterSave && PANEL !== 'customer') printOrder(order.id, 'kitchen');
   }
 
@@ -2343,7 +2343,7 @@
           <div class="receipt-total-line"><span>Chhoots</span><strong>−${receiptMoney(summary.discount)}</strong></div>
           <div class="receipt-total-line"><span>GST / tax</span><strong>${receiptMoney(summary.tax)}</strong></div>
           <div class="receipt-total-line"><span>Cancelled orders</span><strong>${summary.cancelledCount}</strong></div>
-          <div class="receipt-total-line"><span>Active orders</span><strong>${summary.activeCount}</strong></div>
+          <div class="receipt-total-line"><span>Chalu order</span><strong>${summary.activeCount}</strong></div>
         </div>
         ${summary.topProducts.length ? `<div class="receipt-rule"></div><div class="receipt-small-heading">Top products</div>${summary.topProducts.slice(0, 5).map(product => `<div class="receipt-total-line"><span>${product.qty} × ${receiptText(product.name)}</span><strong>${receiptMoney(product.sales)}</strong></div>`).join('')}` : ''}
         <div class="receipt-rule"></div>
