@@ -102,7 +102,7 @@
   const PAGE_META = {
     'new-order': { title: 'Naya order', subtitle: 'Item tap karo, parchi banao, kaam chalu rakho.' },
     orders: { title: 'Kitchen ke order', subtitle: 'Nayi parchi se customer ke haath tak.' },
-    history: { title: 'Purane order', subtitle: 'Har order, ek hi jagah safe.' },
+    history: { title: 'Passbook', subtitle: 'Har de diya order - item, paisa, samay.' },
     reports: { title: 'Aaj ka hisaab', subtitle: 'Roz ka total, din band, aur mahine ka hisaab.' },
     menu: { title: 'Menu ke item', subtitle: 'Aapke item, rate, aur available hai ya nahi.' },
     settings: { title: 'Settings', subtitle: 'Counter ko apni dukaan ke hisaab se set karo.' }
@@ -1968,7 +1968,7 @@
     saveState();
     renderAll();
     showOrderSuccess(order);
-    toast(`Order ${invoiceOrderNumber(order.number)} pakka ho gaya aur kitchen ko chala gaya.`, 'success');
+    toast(PANEL === 'customer' ? `Order ${order.code} taiyar hai - counter par QR dikhao.` : `Order ${invoiceOrderNumber(order.number)} pakka ho gaya aur kitchen ko chala gaya.`, 'success');
     if (ui.printAfterSave && PANEL !== 'customer') printOrder(order.id, 'kitchen');
   }
 
