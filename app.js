@@ -1385,8 +1385,8 @@
     const day = getDayRecord(today);
     const earlierOpen = getAllDayKeys().filter(key => key < today && !isDayClosed(key) && ordersForDay(key).length > 0);
     return `
-      ${earlierOpen.length ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:center">${icon('history', 16)}<span>${earlierOpen.length} earlier business day${earlierOpen.length === 1 ? ' is' : 's are'} still open. Close ${earlierOpen.length === 1 ? 'it' : 'them'} from Daily history when ready.</span></div><button class="text-button" data-action="show-daily-history" style="white-space:nowrap">View days ${icon('arrowRight', 13)}</button></div>` : ''}
-      ${summary.activeCount ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:flex-start">${icon('clock', 16)}<span><strong>${summary.activeCount} order${summary.activeCount === 1 ? '' : 's'} still active.</strong> Sales and the day total will update after delivery.</span></div><button class="text-button" data-action="go-kitchen" style="white-space:nowrap">Order dekhos ${icon('arrowRight', 13)}</button></div>` : ''}
+      ${earlierOpen.length ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:center">${icon('history', 16)}<span>${earlierOpen.length} earlier business day${earlierOpen.length === 1 ? ' is' : 's are'} still open. Close ${earlierOpen.length === 1 ? 'it' : 'them'} from Roz ka record when ready.</span></div><button class="text-button" data-action="show-daily-history" style="white-space:nowrap">View days ${icon('arrowRight', 13)}</button></div>` : ''}
+      ${summary.activeCount ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:flex-start">${icon('clock', 16)}<span><strong>${summary.activeCount} order${summary.activeCount === 1 ? '' : 's'} still active.</strong> Sales and the day total will update after delivery.</span></div><button class="text-button" data-action="go-kitchen" style="white-space:nowrap">Order dekho ${icon('arrowRight', 13)}</button></div>` : ''}
       <div class="stats-grid">
         ${statCard('Total sale', money(summary.sales), 'wallet', 'Sirf de diye order', 'green')}
         ${statCard('De diye order', String(summary.orderCount), 'receipt', 'Ho gaya aur paisa mila', 'blue')}
@@ -1396,7 +1396,7 @@
       <div class="report-grid">
         <div class="report-stack">
           <section class="card report-card">
-            <div class="section-header"><div><h2 class="section-title">Payment breakdown</h2><p class="section-subtitle">How customers paid for delivered orders.</p></div>${icon('wallet', 19)}</div>
+            <div class="section-header"><div><h2 class="section-title">Payment ka breakdown</h2><p class="section-subtitle">De diye order ka paisa kaise aaya.</p></div>${icon('wallet', 19)}</div>
             ${paymentBreakdownHtml(summary.payments, summary.sales)}
           </section>
           <section class="card report-card">
@@ -1553,10 +1553,10 @@
       <div class="report-topline">
         <div class="tabs report-tabs">
           <button class="tab-button${ui.reportTab === 'today' ? ' active' : ''}" data-action="set-report-tab" data-value="today">Aaj</button>
-          <button class="tab-button${ui.reportTab === 'daily' ? ' active' : ''}" data-action="set-report-tab" data-value="daily">Daily history</button>
-          <button class="tab-button${ui.reportTab === 'monthly' ? ' active' : ''}" data-action="set-report-tab" data-value="monthly">Monthly report</button>
+          <button class="tab-button${ui.reportTab === 'daily' ? ' active' : ''}" data-action="set-report-tab" data-value="daily">Roz ka record</button>
+          <button class="tab-button${ui.reportTab === 'monthly' ? ' active' : ''}" data-action="set-report-tab" data-value="monthly">Mahine ki report</button>
         </div>
-        <div class="report-date-line">${icon('info', 14)} Only delivered orders are counted as sales.</div>
+        <div class="report-date-line">${icon('info', 14)} Sirf de diye order sale mein ginte hain.</div>
       </div>
       ${content}`;
   }
@@ -1695,35 +1695,35 @@
     return `<div class="settings-layout">
       <div class="settings-stack">
         <section class="card settings-card">
-          <div class="section-header"><div class="settings-card-title">${icon('store', 20)}<div><h2 class="section-title">Cafe details</h2><p class="section-subtitle">These details appear on bills and closing slips.</p></div></div></div>
+          <div class="section-header"><div class="settings-card-title">${icon('store', 20)}<div><h2 class="section-title">Dukaan ki detail</h2><p class="section-subtitle">Yeh detail bill aur din ke slip par aati hai.</p></div></div></div>
           <form id="cafeSettingsForm" class="settings-form">
             <div class="form-grid">
-              <div class="field full-width"><label for="settingsCafeName">Cafe name</label><input id="settingsCafeName" class="input" value="${esc(settings.cafeName)}" maxlength="80" required></div>
+              <div class="field full-width"><label for="settingsCafeName">Dukaan ka naam</label><input id="settingsCafeName" class="input" value="${esc(settings.cafeName)}" maxlength="80" required></div>
               <div class="field full-width"><label for="settingsTagline">Tagline</label><input id="settingsTagline" class="input" value="${esc(settings.tagline)}" placeholder="Taza banao, garam serve karo" maxlength="120"></div>
               <div class="field full-width"><label for="settingsAddress">Address</label><textarea id="settingsAddress" class="textarea" placeholder="Dukaan, area, sheher" maxlength="250">${esc(settings.address)}</textarea></div>
               <div class="field"><label for="settingsPhone">Phone number</label><input id="settingsPhone" class="input" type="tel" value="${esc(settings.phone)}" placeholder="Dukaan ka number" maxlength="40"></div>
               <div class="field"><label for="settingsGstin">GSTIN <span style="font-weight:400">(optional)</span></label><input id="settingsGstin" class="input" value="${esc(settings.gstin)}" placeholder="Khali chhod do" maxlength="40"></div>
-              <div class="field full-width"><label for="settingsFooter">Receipt footer</label><input id="settingsFooter" class="input" value="${esc(settings.receiptFooter)}" maxlength="150"></div>
+              <div class="field full-width"><label for="settingsFooter">Parchi ke neeche ki line</label><input id="settingsFooter" class="input" value="${esc(settings.receiptFooter)}" maxlength="150"></div>
             </div>
-            <div class="settings-save-row"><button class="btn btn-primary" type="submit">${icon('check', 15)} Save cafe details</button></div>
+            <div class="settings-save-row"><button class="btn btn-primary" type="submit">${icon('check', 15)} Detail save karo</button></div>
           </form>
         </section>
         <section class="card settings-card">
-          <div class="section-header"><div class="settings-card-title">${icon('printer', 20)}<div><h2 class="section-title">Billing & printing</h2><p class="section-subtitle">Choose a thermal printer width and billing defaults.</p></div></div></div>
+          <div class="section-header"><div class="settings-card-title">${icon('printer', 20)}<div><h2 class="section-title">Bill aur printing</h2><p class="section-subtitle">Printer ki chaurai aur bill ki setting chuno.</p></div></div></div>
           <form id="billingSettingsForm" class="settings-form">
             <div class="field"><label>Paper width</label><div class="printer-width-options">
-              <div class="printer-width-option"><input id="width80" type="radio" name="printerWidth" value="80"${settings.printerWidth === '80' ? ' checked' : ''}><label class="printer-width-label" for="width80">${icon('printer', 19)}<div><strong>80 mm</strong><span>Standard thermal bill</span></div></label></div>
-              <div class="printer-width-option"><input id="width58" type="radio" name="printerWidth" value="58"${settings.printerWidth === '58' ? ' checked' : ''}><label class="printer-width-label" for="width58">${icon('receipt', 19)}<div><strong>58 mm</strong><span>Compact thermal bill</span></div></label></div>
+              <div class="printer-width-option"><input id="width80" type="radio" name="printerWidth" value="80"${settings.printerWidth === '80' ? ' checked' : ''}><label class="printer-width-label" for="width80">${icon('printer', 19)}<div><strong>80 mm</strong><span>Normal thermal bill</span></div></label></div>
+              <div class="printer-width-option"><input id="width58" type="radio" name="printerWidth" value="58"${settings.printerWidth === '58' ? ' checked' : ''}><label class="printer-width-label" for="width58">${icon('receipt', 19)}<div><strong>58 mm</strong><span>Chhota thermal bill</span></div></label></div>
             </div></div>
             <div class="form-grid">
-              <div class="field"><label for="settingsTax">GST / tax percentage</label><div class="input-with-suffix"><input id="settingsTax" class="input" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="${settings.taxPercent}"><span class="input-suffix">%</span></div><span class="field-hint">Use 0 if your menu prices already include tax. If set, this tax is added after discount.</span></div>
-              <div class="field"><label for="settingsReceiptTextSize">Receipt text size</label><select id="settingsReceiptTextSize" class="select"><option value="compact"${settings.receiptFontSize === 'compact' ? ' selected' : ''}>Compact — more fit</option><option value="normal"${settings.receiptFontSize === 'normal' ? ' selected' : ''}>Normal — recommended</option><option value="large"${settings.receiptFontSize === 'large' ? ' selected' : ''}>Large — easier to read</option></select><span class="field-hint">Choose Large if printed text looks too small.</span></div>
+              <div class="field"><label for="settingsTax">GST / tax percent</label><div class="input-with-suffix"><input id="settingsTax" class="input" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="${settings.taxPercent}"><span class="input-suffix">%</span></div><span class="field-hint">Rate mein tax pehle se hai to 0 rakho. Warna chhoot ke baad yeh tax judega.</span></div>
+              <div class="field"><label for="settingsReceiptTextSize">Parchi ka text size</label><select id="settingsReceiptTextSize" class="select"><option value="compact"${settings.receiptFontSize === 'compact' ? ' selected' : ''}>Chhota — zyada aata hai</option><option value="normal"${settings.receiptFontSize === 'normal' ? ' selected' : ''}>Normal — sahi hai</option><option value="large"${settings.receiptFontSize === 'large' ? ' selected' : ''}>Bada — aasani se padho</option></select><span class="field-hint">Print chhota lage to Bada chuno.</span></div>
             </div>
             <div>
-              <div class="setting-row"><div class="setting-row-label"><strong>Auto-print kitchen parchi</strong><span>Start the selected print route immediately after each confirmed order.</span></div><label class="switch"><input id="settingsAutoPrint" type="checkbox"${settings.autoPrintKitchen ? ' checked' : ''}><span class="switch-track"></span></label></div>
-              <div class="setting-row"><div class="setting-row-label"><strong>Show prices on kitchen parchi</strong><span>Usually off — kitchen slips only need items, quantities, and notes.</span></div><label class="switch"><input id="settingsKitchenPrices" type="checkbox"${settings.kitchenShowPrices ? ' checked' : ''}><span class="switch-track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-label"><strong>Parchi apne aap print karo</strong><span>Order pakka hone par chuna hua print turant chalu karo.</span></div><label class="switch"><input id="settingsAutoPrint" type="checkbox"${settings.autoPrintKitchen ? ' checked' : ''}><span class="switch-track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-label"><strong>Kitchen parchi par rate dikhao</strong><span>Usually off — kitchen slips only need items, quantities, and notes.</span></div><label class="switch"><input id="settingsKitchenPrices" type="checkbox"${settings.kitchenShowPrices ? ' checked' : ''}><span class="switch-track"></span></label></div>
               <div class="setting-row"><div class="setting-row-label"><strong>Print “Rs.” instead of “₹”</strong><span>Use this if your thermal printer does not print the rupee symbol correctly.</span></div><label class="switch"><input id="settingsReceiptUseRs" type="checkbox"${settings.receiptUseRs ? ' checked' : ''}><span class="switch-track"></span></label></div>
-              <div class="setting-row"><div class="setting-row-label"><strong>Mobile: exact-size PDF use karein</strong><span>A4 se bachne ke liye. Direct printer connected ho to direct print hi use hogi.</span></div><label class="switch"><input id="settingsMobilePdfPrint" type="checkbox"${settings.mobilePdfPrint ? ' checked' : ''}><span class="switch-track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-label"><strong>Mobile: seedha sahi size ki PDF</strong><span>A4 se bachne ke liye. Direct printer connected ho to direct print hi use hogi.</span></div><label class="switch"><input id="settingsMobilePdfPrint" type="checkbox"${settings.mobilePdfPrint ? ' checked' : ''}><span class="switch-track"></span></label></div>
             </div>
             <div class="notice">${icon('info', 16)}<span>Start with the exact-size PDF on Android. In your PDF viewer, choose the thermal printer, match the roll width, and use Actual size / 100% if offered. If the printer only offers A4, check its Android print service or use a compatible direct route.</span></div>
             <div class="receipt-preview-actions"><button type="button" class="btn btn-secondary" data-action="preview-receipt" data-id="sample" data-type="kitchen">${icon('printer', 15)} Preview kitchen parchi</button><button type="button" class="btn btn-secondary" data-action="preview-receipt" data-id="sample" data-type="bill">${icon('receipt', 15)} Preview customer bill</button></div>
@@ -1748,7 +1748,7 @@
           ${serial ? `<div class="notice" style="margin-top:13px">${icon('info', 16)}<span>For a Bluetooth serial printer, pair it in your phone's Bluetooth settings first. Then try the serial option here. A printer that pairs may still need another print route.</span></div>` : ''}
         </section>
         <section class="card settings-card">
-          <div class="section-header"><div class="settings-card-title">${icon('database', 20)}<div><h2 class="section-title">Data & backup</h2><p class="section-subtitle">Your records stay on this device.</p></div></div></div>
+          <div class="section-header"><div class="settings-card-title">${icon('database', 20)}<div><h2 class="section-title">Data aur backup</h2><p class="section-subtitle">Your records stay on this device.</p></div></div></div>
           <div class="notice notice-amber">${icon('alert', 17)}<div><strong>Local device storage</strong><br>Orders and reports are saved in this browser on this device. They do not automatically sync to another phone. Download a JSON backup at the end of each day and before clearing browser data or moving to a new website address.</div></div>
           <div class="backup-actions">
             <button class="btn btn-secondary" data-action="export-backup">${icon('download', 16)} Download backup</button>
