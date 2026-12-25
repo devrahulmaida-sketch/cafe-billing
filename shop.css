@@ -94,10 +94,9 @@ svg { display: block; flex: 0 0 auto; }
 
 /* ---------- top bar ---------- */
 
+#topbarHost { position: sticky; top: 0; z-index: 40; }
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
