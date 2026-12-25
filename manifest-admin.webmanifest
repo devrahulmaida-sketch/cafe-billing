@@ -2,7 +2,7 @@
   "name": "Aarohi Momos Cafe — Dukaan",
   "short_name": "Aarohi Dukaan",
   "description": "Dukaan ka app - order lo, parchi print karo, passbook rakho.",
-  "start_url": "./#admin",
+  "start_url": "./counter.html#admin",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

@@ -1,8 +1,8 @@
 {
-  "name": "Aarohi Veg Momo — Order aur Bill",
-  "short_name": "Aarohi Momo",
-  "description": "Aarohi Veg Momo ka order aur bill system - parchi WhatsApp par.",
-  "start_url": "./",
+  "name": "Aarohi Momos Cafe — Dukaan",
+  "short_name": "Aarohi Dukaan",
+  "description": "Dukaan ka counter app - order lo, parchi banao, hisaab rakho.",
+  "start_url": "./counter.html#admin",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
