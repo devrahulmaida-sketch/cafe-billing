@@ -1968,6 +1968,15 @@
     saveState();
     renderAll();
     showOrderSuccess(order);
+    if (SYNC && order.source === 'customer-qr') {
+      SYNC.insertOrder({
+        code: order.code,
+        items: order.items.map(item => ({ productId: item.productId, name: item.name, price: item.price, qty: item.qty })),
+        total: order.total,
+        pay_mode: order.payMode,
+        status: 'new'
+      }).catch(error => console.warn('order sync failed', error.message));
+    }
     toast(PANEL === 'customer' ? `Order ${order.code} taiyar hai - counter par QR dikhao.` : `Order ${invoiceOrderNumber(order.number)} pakka ho gaya aur kitchen ko chala gaya.`, 'success');
     if (ui.printAfterSave && PANEL !== 'customer') printOrder(order.id, 'kitchen');
   }
@@ -2000,6 +2009,147 @@
         </div>
       </div>
       <div class="modal-footer"><button class="btn btn-secondary" data-action="view-order" data-id="${esc(order.id)}">Order dekho</button><button class="btn btn-primary" data-action="close-modal">Keep taking orders ${icon('arrowRight', 15)}</button></div>`);
+  }
+
+  const SYNC = window.Sync || null;
+  let syncPoll = null;
+
+  function remoteToOrder(row, number) {
+    const items = Array.isArray(row.items) ? row.items : [];
+    const dayKey = String(row.created_at || new Date().toISOString()).slice(0, 10);
+    return {
+      id: row.id,
+      number: number,
+      invoiceNo: `INV-${dayKey.replace(/-/g, '')}-${String(number).padStart(3, '0')}`,
+      dayKey,
+      createdAt: row.created_at || new Date().toISOString(),
+      readyAt: row.ready_at || null,
+      deliveredAt: row.delivered_at || null,
+      cancelledAt: row.status === 'cancelled' ? row.created_at : null,
+      cancelReason: '',
+      orderType: 'takeaway',
+      tableNo: '',
+      customerName: row.customer_name || '',
+      note: row.note || '',
+      paymentMethod: row.pay_mode === 'online' ? 'upi' : 'cash',
+      payMode: row.pay_mode === 'online' ? 'online' : 'offline',
+      code: row.code,
+      source: 'backend',
+      status: row.status === 'new' ? 'preparing' : (row.status || 'preparing'),
+      items: items.map(item => ({
+        productId: item.productId || item.product_id || '',
+        name: item.name || 'Item',
+        price: Number(item.price) || 0,
+        qty: Number(item.qty) || 1,
+        icon: '🥟',
+        category: ''
+      })),
+      subtotal: Number(row.total) || 0,
+      discount: 0,
+      taxRate: 0,
+      tax: 0,
+      total: Number(row.total) || 0
+    };
+  }
+
+  async function pullRemoteOrders() {
+    if (!SYNC || !SYNC.signedIn()) return;
+    try {
+      const rows = await SYNC.orders(100);
+      if (!Array.isArray(rows) || !rows.length) return;
+      let changed = false;
+      let nextNumber = Math.max(1, ...state.orders.map(order => order.number + 1));
+      rows.forEach(row => {
+        const existing = state.orders.find(order => order.id === row.id);
+        if (existing) {
+          const mapped = row.status === 'new' ? 'preparing' : row.status;
+          if (mapped && existing.status !== mapped && !isDayClosed(existing.dayKey)) {
+            existing.status = mapped;
+            existing.deliveredAt = row.delivered_at || existing.deliveredAt;
+            existing.readyAt = row.ready_at || existing.readyAt;
+            changed = true;
+          }
+          return;
+        }
+        state.orders.push(remoteToOrder(row, nextNumber++));
+        changed = true;
+      });
+      if (changed) { saveState(); renderAll(); }
+    } catch (error) { console.warn('sync pull failed', error.message); }
+  }
+
+  function startSyncPoll() {
+    if (!SYNC || syncPoll) return;
+    pullRemoteOrders();
+    syncPoll = setInterval(pullRemoteOrders, 10000);
+  }
+
+  async function pushStatus(order) {
+    if (!SYNC || !SYNC.signedIn() || !order || !order.id) return;
+    try {
+      const patch = { status: order.status === 'preparing' ? 'preparing' : order.status };
+      if (order.readyAt) patch.ready_at = order.readyAt;
+      if (order.deliveredAt) patch.delivered_at = order.deliveredAt;
+      if (order.acceptedAt) patch.accepted_at = order.acceptedAt;
+      await SYNC.patchOrder(order.id, patch);
+    } catch (error) { console.warn('sync status failed', error.message); }
+  }
+
+  async function loadRemoteBasics() {
+    if (!SYNC) return;
+    try {
+      const [menu, settingsRows] = await Promise.all([SYNC.menu(), SYNC.settings()]);
+      if (Array.isArray(menu) && menu.length) {
+        state.products = menu.map(item => ({
+          id: item.id,
+          name: item.name,
+          price: Number(item.price) || 0,
+          category: item.category || '',
+          icon: item.icon || '🥟',
+          available: item.available !== false,
+          createdAt: item.updated_at || new Date().toISOString()
+        }));
+      }
+      const row = Array.isArray(settingsRows) ? settingsRows[0] : null;
+      if (row) {
+        state.settings.cafeName = row.cafe_name || state.settings.cafeName;
+        state.settings.address = row.address || state.settings.address;
+        state.settings.phone = row.phone || state.settings.phone;
+        state.settings.whatsapp = row.whatsapp || state.settings.whatsapp;
+        state.settings.upiId = row.upi_id || state.settings.upiId;
+        state.settings.upiQr = row.upi_qr || state.settings.upiQr;
+      }
+      saveState();
+      renderAll();
+    } catch (error) { console.warn('sync load failed', error.message); }
+  }
+
+  function openAdminLogin() {
+    showModal(`
+      <div class="modal-header"><div><h2>Dukaan login</h2><p>Sirf dukaan wale ke liye. Ek baar login, phir yaad rahega.</p></div></div>
+      <div class="modal-body">
+        <div class="field"><label for="adminEmail">Email</label><input id="adminEmail" class="input" type="email" value="aarohi@rahulmaida.com" autocomplete="username"></div>
+        <div class="field"><label for="adminPass">Password</label><input id="adminPass" class="input" type="password" autocomplete="current-password"></div>
+        <div id="adminLoginMsg" class="field-hint"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary" data-action="admin-login">Login</button></div>`);
+  }
+
+  async function doAdminLogin() {
+    const email = document.getElementById('adminEmail')?.value.trim();
+    const password = document.getElementById('adminPass')?.value || '';
+    const msg = document.getElementById('adminLoginMsg');
+    if (!SYNC) { if (msg) msg.textContent = 'Sync module load nahi hua.'; return; }
+    try {
+      if (msg) msg.textContent = 'Login ho raha hai...';
+      await SYNC.signIn(email, password);
+      closeModal();
+      toast('Login ho gaya. Dukaan ka data aa raha hai.', 'success');
+      await loadRemoteBasics();
+      startSyncPoll();
+    } catch (error) {
+      if (msg) msg.textContent = error.message;
+    }
   }
 
   function orderCode() {
@@ -2229,6 +2379,7 @@
     state.orders.push(order);
     day.nextOrderNumber = number + 1;
     saveState();
+    pushStatus(order);
     stopScan();
     closeModal();
     renderAll();
@@ -2243,6 +2394,7 @@
     order.readyAt = new Date().toISOString();
     saveState();
     renderAll();
+    pushStatus(order);
     if (document.getElementById('modalRoot').children.length) openOrderDetail(id);
     toast(`${invoiceOrderNumber(order.number)} is ready to serve.`, 'success');
   }
@@ -2254,6 +2406,7 @@
     order.status = 'delivered';
     order.deliveredAt = new Date().toISOString();
     saveState();
+    pushStatus(order);
     renderAll();
     if (document.getElementById('modalRoot').children.length) openOrderDetail(id);
     toast(`${invoiceOrderNumber(order.number)} delivered · ${money(order.total)} added to ${order.dayKey === todayKey() ? "today's" : shortDate(order.dayKey)} sales.`, 'success');
@@ -3247,6 +3400,7 @@
       case 'set-payment': state.draft.paymentMethod = value; saveState(); renderCart(); break;
       case 'set-pay-mode': state.draft.payMode = value === 'online' ? 'online' : 'offline'; saveState(); renderCart(); break;
       case 'open-import': openImportModal(); break;
+      case 'admin-login': doAdminLogin(); break;
       case 'clear-upi-qr': state.settings.upiQr = ''; saveState(); renderMain(); toast('UPI QR hata diya.', 'info'); break;
       case 'import-lookup': lookupImport(document.getElementById('importCode')?.value || ''); break;
       case 'import-accept': acceptImportedOrder(); break;
@@ -3456,6 +3610,15 @@
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(error => console.info('Offline cache not available in this environment:', error.message));
     });
+  }
+
+  if (SYNC) {
+    if (PANEL === 'admin') {
+      if (SYNC.signedIn()) { loadRemoteBasics().then(startSyncPoll); }
+      else { setTimeout(openAdminLogin, 400); }
+    } else {
+      loadRemoteBasics();
+    }
   }
 
   if (PANEL === 'admin') {

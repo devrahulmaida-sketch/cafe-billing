@@ -1,10 +1,11 @@
-const CACHE_NAME = 'counter-cafe-billing-v2.1.0';
+const CACHE_NAME = 'counter-cafe-billing-v2.2.0';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './thermal-printer.js',
+  './supabase-sync.js',
   './manifest.webmanifest',
   './manifest-admin.webmanifest',
   './icon.svg',
