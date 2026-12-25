@@ -55,7 +55,7 @@
       pickItems: 'Pehle kuch item add karo.', nameNeeded: 'Naam likho, counter par bulane ke liye.',
       phoneBad: 'Phone 10 digit ka hona chahiye.', qtyLimit: 'Ek item max 20.',
       footer: 'Order counter par pickup ke liye hai. Paisa counter par ya UPI se.',
-      closedNote: 'Dukaan band hone par order nahi le sakte.', menuTitle: 'Menu aur order'
+      closedNote: 'Dukaan band hone par order nahi le sakte.', menuTitle: 'Menu aur order', refresh: 'Status refresh karo'
     },
     hi: {
       open: 'खुला है', closed: 'बंद है',
@@ -98,7 +98,7 @@
       pickItems: 'पहले कुछ आइटम जोड़ो।', nameNeeded: 'नाम लिखो, काउंटर पर बुलाने के लिए।',
       phoneBad: 'फ़ोन 10 अंकों का होना चाहिए।', qtyLimit: 'एक आइटम max 20।',
       footer: 'ऑर्डर काउंटर पर पिकअप के लिए है। पैसा काउंटर पर या UPI से।',
-      closedNote: 'दुकान बंद होने पर ऑर्डर नहीं ले सकते।', menuTitle: 'मेन्यू और ऑर्डर'
+      closedNote: 'दुकान बंद होने पर ऑर्डर नहीं ले सकते।', menuTitle: 'मेन्यू और ऑर्डर', refresh: 'स्टेटस रीफ्रेश करो'
     },
     en: {
       open: 'Open now', closed: 'Closed',
@@ -141,7 +141,7 @@
       pickItems: 'Add something first.', nameNeeded: 'Add your name so the counter can call you.',
       phoneBad: 'Phone should be 10 digits.', qtyLimit: 'Max 20 of one item.',
       footer: 'Orders are for pickup at the counter. Pay by cash or UPI.',
-      closedNote: 'Orders are off while the shop is closed.', menuTitle: 'Menu and ordering'
+      closedNote: 'Orders are off while the shop is closed.', menuTitle: 'Menu and ordering', refresh: 'Refresh status'
     }
   };
 
@@ -726,7 +726,7 @@
         (s.phone ? '<a class="btn btn-ghost" href="tel:+91' + esc(String(s.phone).replace(/\D/g, '').slice(-10)) + '">' + icon('phone', 16) + esc(t('callShop')) + '</a>' : '') +
       '</div>' +
       '<div class="actions-row"><button type="button" class="btn btn-primary btn-block" data-action="new-order">' + esc(t('newOrder')) + '</button></div>' +
-      '<div class="actions-row"><button type="button" class="btn btn-ghost btn-sm btn-block" data-action="retry-status">' + esc(t('retry')) + '</button></div>';
+      '<div class="actions-row"><button type="button" class="btn btn-ghost btn-sm btn-block" data-action="retry-status">' + esc(t('refresh')) + '</button></div>';
   }
 
   /* ---------------- render ---------------- */
@@ -1154,6 +1154,7 @@
         state.statusError = null;
       }
       state.view = 'status';
+      state.sheet = false;
       render();
       loadStatus();
       startPolling();
