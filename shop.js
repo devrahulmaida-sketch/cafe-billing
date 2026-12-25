@@ -33,6 +33,7 @@
       total: 'Total', place: 'Order karo', placing: 'Order ja raha hai...',
       failNet: 'Internet nahi hai', failNetSub: 'Connection check karo, phir dobara try karo. Aapka cart safe hai.',
       failServer: 'Order nahi gaya', failServerSub: 'Dukaan tak order nahi pahuncha. Dobara try karo.', retry: 'Dobara try karo',
+      failMenu: 'Menu badal gaya', failMenuSub: 'Koi item abhi available nahi hai. Page refresh karke dobara try karo.',
       closedTitle: 'Dukaan abhi band hai', closedSub: 'Abhi order nahi le rahe. Thodi der baad try karo.',
       loading: 'Menu aa raha hai...', loadErr: 'Menu load nahi hua', loadErrSub: 'Internet check karke dobara try karo.',
       offline: 'Internet nahi hai', offlineSub: 'Purana menu dikha rahe hain. Order ke liye internet chahiye.',
@@ -46,7 +47,7 @@
       stUnknown: 'Status nahi mila', stUnknownSub: 'Code check karo ya dukaan se poocho.',
       keepPage: 'Ye page khula rakho, status apne aap update hoga.',
       newOrder: 'Naya order', callShop: 'Call', waShop: 'WhatsApp',
-      payAtCounter: 'Paisa counter par', payOnline: 'UPI se pay karo',
+      payAtCounter: 'Paisa counter par dena', payOnline: 'UPI se pay karo',
       scanQr: 'QR scan karke pay karo', upiIdLabel: 'UPI id', copy: 'Copy', copied: 'Copy ho gaya',
       placedTitle: 'Order chala gaya', item: 'item', items: 'items',
       yourCode: 'Aapka order code', showCode: 'Counter par ye code dikhao',
@@ -76,6 +77,7 @@
       total: 'टोटल', place: 'ऑर्डर करो', placing: 'ऑर्डर जा रहा है...',
       failNet: 'इंटरनेट नहीं है', failNetSub: 'कनेक्शन चेक करो, फिर दोबारा ट्राई करो। आपका कार्ट सेफ है।',
       failServer: 'ऑर्डर नहीं गया', failServerSub: 'दुकान तक ऑर्डर नहीं पहुंचा। दोबारा ट्राई करो।', retry: 'दोबारा ट्राई करो',
+      failMenu: 'मेन्यू बदल गया', failMenuSub: 'कोई आइटम अभी उपलब्ध नहीं है। पेज रीफ्रेश करके दोबारा ट्राई करो।',
       closedTitle: 'दुकान अभी बंद है', closedSub: 'अभी ऑर्डर नहीं ले रहे। थोड़ी देर बाद ट्राई करो।',
       loading: 'मेन्यू आ रहा है...', loadErr: 'मेन्यू लोड नहीं हुआ', loadErrSub: 'इंटरनेट चेक करके दोबारा ट्राई करो।',
       offline: 'इंटरनेट नहीं है', offlineSub: 'पुराना मेन्यू दिखा रहे हैं। ऑर्डर के लिए इंटरनेट चाहिए।',
@@ -89,7 +91,7 @@
       stUnknown: 'स्टेटस नहीं मिला', stUnknownSub: 'कोड चेक करो या दुकान से पूछो।',
       keepPage: 'ये पेज खुला रखो, स्टेटस अपने आप अपडेट होगा।',
       newOrder: 'नया ऑर्डर', callShop: 'कॉल', waShop: 'व्हाट्सऐप',
-      payAtCounter: 'पैसा काउंटर पर', payOnline: 'UPI से पे करो',
+      payAtCounter: 'पैसा काउंटर पर देना', payOnline: 'UPI से पे करो',
       scanQr: 'QR स्कैन करके पे करो', upiIdLabel: 'UPI id', copy: 'कॉपी', copied: 'कॉपी हो गया',
       placedTitle: 'ऑर्डर चला गया', item: 'आइटम', items: 'आइटम',
       yourCode: 'आपका ऑर्डर कोड', showCode: 'काउंटर पर ये कोड दिखाओ',
@@ -119,6 +121,7 @@
       total: 'Total', place: 'Place order', placing: 'Placing your order...',
       failNet: 'You are offline', failNetSub: 'Check your connection and try again. Your cart is safe.',
       failServer: 'Order did not go through', failServerSub: 'The order did not reach the shop. Please try again.', retry: 'Try again',
+      failMenu: 'The menu changed', failMenuSub: 'An item is not available right now. Refresh the page and try again.',
       closedTitle: 'The shop is closed', closedSub: 'We are not taking orders right now. Please try a little later.',
       loading: 'Loading the menu...', loadErr: 'Could not load the menu', loadErrSub: 'Check your connection and try again.',
       offline: 'You are offline', offlineSub: 'Showing the last saved menu. Ordering needs internet.',
@@ -132,7 +135,7 @@
       stUnknown: 'Status not found', stUnknownSub: 'Check the code or ask the shop.',
       keepPage: 'Keep this page open, the status updates by itself.',
       newOrder: 'New order', callShop: 'Call', waShop: 'WhatsApp',
-      payAtCounter: 'Pay at counter', payOnline: 'Pay by UPI',
+      payAtCounter: 'Pay at the counter', payOnline: 'Pay by UPI',
       scanQr: 'Scan this QR to pay', upiIdLabel: 'UPI id', copy: 'Copy', copied: 'Copied',
       placedTitle: 'Order placed', item: 'item', items: 'items',
       yourCode: 'Your order code', showCode: 'Show this code at the counter',
@@ -277,9 +280,11 @@
   }
 
   function postOrder(payload) {
-    return request('/rest/v1/orders', {
+    /* The price and the total are computed by place_order on the server.
+       This only says which items and how many. */
+    return request('/rest/v1/rpc/place_order', {
       method: 'POST',
-      headers: Object.assign({ Prefer: 'return=minimal' }, headers()),
+      headers: headers(),
       body: JSON.stringify(payload)
     }, 20000);
   }
@@ -585,9 +590,10 @@
 
   function errorHtml() {
     var e = state.placeError;
-    var net = e === 'net';
+    var head = { net: 'failNet', closed: 'closedTitle', menu: 'failMenu', server: 'failServer' }[e] || 'failServer';
+    var sub = { net: 'failNetSub', closed: 'closedSub', menu: 'failMenuSub', server: 'failServerSub' }[e] || 'failServerSub';
     return '<div class="notice notice-red" style="margin-top:14px">' + icon('alert', 18) +
-      '<div><b>' + esc(net ? t('failNet') : t('failServer')) + '</b>' + esc(net ? t('failNetSub') : t('failServerSub')) + '</div></div>';
+      '<div><b>' + esc(t(head)) + '</b>' + esc(t(sub)) + '</div></div>';
   }
 
   /* ---------------- view: order status ---------------- */
@@ -851,30 +857,17 @@
 
   /* ---------------- order ---------------- */
 
-  function newCode() {
-    var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    var out = '';
-    var bytes = new Uint8Array(6);
-    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
-    else for (var i = 0; i < 6; i++) bytes[i] = Math.floor(Math.random() * 256);
-    for (var j = 0; j < 6; j++) out += alphabet[bytes[j] % alphabet.length];
-    return out;
-  }
 
-  function buildPayload(code) {
+
+  function buildPayload() {
     var totals = cartTotals();
     var payMode = state.form.pay === 'online' && upi().enabled ? 'online' : 'offline';
     return {
-      code: code,
-      items: totals.lines.map(function (l) {
-        return { productId: l.item.id, name: l.item.name, price: Number(l.item.price), qty: l.qty };
-      }),
-      total: totals.total,
-      pay_mode: payMode,
-      status: 'new',
-      customer_name: state.form.name.trim(),
-      customer_phone: state.form.phone.replace(/\D/g, ''),
-      note: state.form.note.trim()
+      p_items: totals.lines.map(function (l) { return { productId: l.item.id, qty: l.qty }; }),
+      p_customer_name: state.form.name.trim(),
+      p_customer_phone: state.form.phone.replace(/\D/g, ''),
+      p_note: state.form.note.trim(),
+      p_pay_mode: payMode
     };
   }
 
@@ -888,40 +881,40 @@
     var phone = state.form.phone.replace(/\D/g, '');
     if (phone && phone.length !== 10) { focusField('fPhone'); toast(t('phoneBad'), true); return; }
 
+    var payload = buildPayload();
+    var lines = totals.lines.map(function (l) {
+      return { name: l.item.name, qty: l.qty, price: Number(l.item.price) };
+    });
+
     state.placing = true;
     state.placeError = null;
     renderSheet();
 
-    var attempt = 0;
-    var code = newCode();
-
-    function send() {
-      attempt += 1;
-      var payload = buildPayload(code);
-      postOrder(payload).then(function () {
-        finishOrder(payload);
-      }).catch(function (error) {
-        if (error && error.status === 409 && attempt < 4) {
-          code = newCode();
-          return send();
-        }
-        state.placing = false;
-        state.placeError = (error && (error.name === 'TypeError' || error.name === 'AbortError')) ? 'net' : 'server';
-        renderSheet();
-        toast(state.placeError === 'net' ? t('failNet') : t('failServer'), true);
-      });
-    }
-    send();
+    postOrder(payload).then(function (rows) {
+      var row = Array.isArray(rows) ? rows[0] : rows;
+      if (!row || !row.code) throw new Error('server');
+      finishOrder(row, payload, lines);
+    }).catch(function (error) {
+      state.placing = false;
+      var message = String((error && error.message) || '');
+      if (error && (error.name === 'TypeError' || error.name === 'AbortError')) state.placeError = 'net';
+      else if (/dukaan band/i.test(message)) state.placeError = 'closed';
+      else if (/available nahi|nahi mila/i.test(message)) state.placeError = 'menu';
+      else state.placeError = 'server';
+      renderSheet();
+      var key = state.placeError === 'net' ? 'failNet' : state.placeError === 'closed' ? 'closedTitle' : state.placeError === 'menu' ? 'failMenu' : 'failServer';
+      toast(t(key), true);
+    });
   }
 
-  function finishOrder(payload) {
+  function finishOrder(row, payload, lines) {
     var order = {
-      code: payload.code,
-      total: payload.total,
-      pay: payload.pay_mode,
-      name: payload.customer_name,
-      note: payload.note,
-      items: payload.items.map(function (it) { return { name: it.name, qty: it.qty, price: it.price }; }),
+      code: String(row.code),
+      total: Number(row.total),
+      pay: payload.p_pay_mode,
+      name: payload.p_customer_name,
+      note: payload.p_note,
+      items: lines,
       at: Date.now()
     };
     state.order = order;

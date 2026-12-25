@@ -2,7 +2,7 @@
    Network first for the app itself, so a deploy is never hidden behind a cache.
    Cache is the offline fallback only. Bump VERSION on every deploy. */
 
-var VERSION = 'v3.0.5';
+var VERSION = 'v3.0.6';
 var CACHE = 'aarohi-' + VERSION;
 var SHELL = [
   './',
