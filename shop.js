@@ -20,7 +20,7 @@
       step2: 'Order karo', step2s: 'Code milega',
       step3: 'Counter se lo', step3s: 'Taiyar hone par',
       search: 'Momo dhundo...', all: 'Sab', searchClear: 'Search clear karo',
-      add: 'Add', awaitingRate: 'Rate confirm hona baaki', soldOut: 'Aaj khatam',
+      add: 'Add', awaitingRate: 'Rate abhi fix nahi hui', soldOut: 'Aaj khatam',
       cart: 'Cart', cartEmpty: 'Cart khali hai', cartEmptySub: 'Menu se momos add karo.', browse: 'Menu dekho',
       noResults: 'Kuch nahi mila', noResultsSub: 'Doosra naam ya category try karo.',
       yourOrder: 'Aapka order', clearCart: 'Khali karo', noteBtn: 'Note likho', noteEdit: 'Note badlo',
@@ -37,7 +37,7 @@
       loading: 'Menu aa raha hai...', loadErr: 'Menu load nahi hua', loadErrSub: 'Internet check karke dobara try karo.',
       offline: 'Internet nahi hai', offlineSub: 'Purana menu dikha rahe hain. Order ke liye internet chahiye.',
       statusTitle: 'Order status', live: 'Live', offlineTag: 'Offline', lastCheck: 'Aakhri check',
-      s1: 'Order mila', s2: 'Dukaan ne confirm kiya', s3: 'Ban raha hai', s4: 'Taiyar hai', s5: 'De diya',
+      s1: 'Aapne order diya', s2: 'Dukaan ne confirm kiya', s3: 'Ban raha hai', s4: 'Taiyar hai', s5: 'De diya',
       stNew: 'Dukaan ne confirm nahi kiya', stNewSub: 'Counter wale ko ye code dikhao. Confirm karte hi status badal jayega.',
       stPreparing: 'Ban raha hai', stPreparingSub: 'Aapka order kitchen mein hai.',
       stReady: 'Taiyar hai', stReadySub: 'Counter se le lo, code dikhana.',
@@ -63,7 +63,7 @@
       step2: 'ऑर्डर करो', step2s: 'कोड मिलेगा',
       step3: 'काउंटर से लो', step3s: 'तैयार होने पर',
       search: 'मोमोज़ खोजो...', all: 'सब', searchClear: 'सर्च साफ़ करो',
-      add: 'जोड़ो', awaitingRate: 'रेट कन्फर्म होना बाकी', soldOut: 'आज खत्म',
+      add: 'जोड़ो', awaitingRate: 'रेट अभी तय नहीं हुई', soldOut: 'आज खत्म',
       cart: 'कार्ट', cartEmpty: 'कार्ट खाली है', cartEmptySub: 'मेन्यू से मोमोज़ जोड़ो।', browse: 'मेन्यू देखो',
       noResults: 'कुछ नहीं मिला', noResultsSub: 'दूसरा नाम या कैटेगरी ट्राई करो।',
       yourOrder: 'आपका ऑर्डर', clearCart: 'खाली करो', noteBtn: 'नोट लिखो', noteEdit: 'नोट बदलो',
@@ -80,7 +80,7 @@
       loading: 'मेन्यू आ रहा है...', loadErr: 'मेन्यू लोड नहीं हुआ', loadErrSub: 'इंटरनेट चेक करके दोबारा ट्राई करो।',
       offline: 'इंटरनेट नहीं है', offlineSub: 'पुराना मेन्यू दिखा रहे हैं। ऑर्डर के लिए इंटरनेट चाहिए।',
       statusTitle: 'ऑर्डर स्टेटस', live: 'लाइव', offlineTag: 'ऑफलाइन', lastCheck: 'आखिरी चेक',
-      s1: 'ऑर्डर मिला', s2: 'दुकान ने कन्फर्म किया', s3: 'बन रहा है', s4: 'तैयार है', s5: 'दे दिया',
+      s1: 'आपने ऑर्डर दिया', s2: 'दुकान ने कन्फर्म किया', s3: 'बन रहा है', s4: 'तैयार है', s5: 'दे दिया',
       stNew: 'दुकान ने कन्फर्म नहीं किया', stNewSub: 'काउंटर वाले को ये कोड दिखाओ। कन्फर्म करते ही स्टेटस बदल जाएगा।',
       stPreparing: 'बन रहा है', stPreparingSub: 'आपका ऑर्डर किचन में है।',
       stReady: 'तैयार है', stReadySub: 'काउंटर से ले लो, कोड दिखाना।',
@@ -106,7 +106,7 @@
       step2: 'Place the order', step2s: 'Get a code',
       step3: 'Collect at counter', step3s: 'When it is ready',
       search: 'Search momos...', all: 'All', searchClear: 'Clear search',
-      add: 'Add', awaitingRate: 'Price to be confirmed', soldOut: 'Sold out today',
+      add: 'Add', awaitingRate: 'Price not set yet', soldOut: 'Sold out today',
       cart: 'Cart', cartEmpty: 'Your cart is empty', cartEmptySub: 'Add some momos from the menu.', browse: 'Browse menu',
       noResults: 'Nothing found', noResultsSub: 'Try another name or category.',
       yourOrder: 'Your order', clearCart: 'Clear', noteBtn: 'Add a note', noteEdit: 'Edit note',
@@ -123,7 +123,7 @@
       loading: 'Loading the menu...', loadErr: 'Could not load the menu', loadErrSub: 'Check your connection and try again.',
       offline: 'You are offline', offlineSub: 'Showing the last saved menu. Ordering needs internet.',
       statusTitle: 'Order status', live: 'Live', offlineTag: 'Offline', lastCheck: 'Last checked',
-      s1: 'Order received', s2: 'Shop confirmed', s3: 'Being made', s4: 'Ready', s5: 'Handed over',
+      s1: 'You placed the order', s2: 'Shop confirmed', s3: 'Being made', s4: 'Ready', s5: 'Handed over',
       stNew: 'Shop has not confirmed yet', stNewSub: 'Show this code at the counter. The status changes as soon as they confirm.',
       stPreparing: 'Being made', stPreparingSub: 'Your order is in the kitchen.',
       stReady: 'Ready', stReadySub: 'Collect it at the counter and show the code.',
@@ -392,7 +392,7 @@
     return '<section class="hero">' +
       '<div class="hero-top"><div>' +
         '<div class="hero-kicker">Aarohi Momos Cafe</div>' +
-        '<h1 class="hero-title">' + (state.lang === 'hi' ? '<span class="dev">मोमोज़ का असली स्वाद</span>' : state.lang === 'en' ? 'Momo made fresh, Mandsaur' : 'Mandsaur ka momos, fresh banta hai') + '</h1>' +
+        '<h1 class="hero-title">' + (state.lang === 'hi' ? '<span class="dev">मोमोज़ का असली स्वाद</span>' : state.lang === 'en' ? 'Momos, made fresh in Mandsaur' : 'Mandsaur ke momos, taaza bante hain') + '</h1>' +
       '</div>' +
       '<span class="pill ' + (open ? 'pill-open' : 'pill-closed') + '"><i class="dot"></i>' + esc(open ? t('open') : t('closed')) + '</span>' +
       '</div>' +
