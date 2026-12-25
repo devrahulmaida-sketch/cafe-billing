@@ -5,11 +5,13 @@
   const APP_VERSION = 1;
 
   const DEFAULT_SETTINGS = {
-    cafeName: 'Aarohi Veg Momo',
+    cafeName: 'Aarohi Momos Cafe',
     tagline: 'Mandsaur ka momos',
     address: 'Station Road, Mandsaur',
     phone: '8305254647',
     whatsapp: '918305254647',
+    upiId: '',
+    upiQr: '',
     gstin: '',
     taxPercent: 0,
     printerWidth: '80',
@@ -82,7 +84,7 @@
   const NAV_ITEMS = [
     { view: 'new-order', label: 'Naya order', mobile: 'Naya order', icon: 'plus' },
     { view: 'orders', label: 'Kitchen ke order', mobile: 'Orders', icon: 'utensils' },
-    { view: 'history', label: 'Purane order', mobile: 'Purane', icon: 'history' },
+    { view: 'history', label: 'Passbook', mobile: 'Passbook', icon: 'history' },
     { view: 'reports', label: 'Aaj ka hisaab', mobile: 'Hisaab', icon: 'chart' },
     { view: 'menu', label: 'Menu ke item', mobile: 'Menu', icon: 'menu' },
     { view: 'settings', label: 'Settings', mobile: 'Settings', icon: 'settings' }
@@ -153,6 +155,7 @@
     sparkles: '<path d="m12 3 1.4 4.6L18 9l-4.6 1.4L12 15l-1.4-4.6L6 9l4.6-1.4L12 3ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14ZM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7L5 15Z"/>',
     phone: '<path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-4-2-2 2a13 13 0 0 1-8-8l2-2-2-4Z"/>',
     shield: '<path d="M12 2 4 5v6c0 5.3 3.4 9 8 11 4.6-2 8-6.3 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+    qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
   };
 
@@ -318,7 +321,8 @@
       customerName: '',
       note: '',
       discount: 0,
-      paymentMethod: 'cash'
+      paymentMethod: 'cash',
+      payMode: 'offline'
     };
   }
 
@@ -421,6 +425,8 @@
       directPrinterType: ['none', 'serial', 'usb', 'ble'].includes(incomingSettings.directPrinterType) ? incomingSettings.directPrinterType : 'none',
       directPrinterName: String(incomingSettings.directPrinterName || '').slice(0, 100),
       whatsapp: String(incomingSettings.whatsapp || '').slice(0, 20),
+    upiId: String(incomingSettings.upiId || '').slice(0, 60),
+    upiQr: typeof incomingSettings.upiQr === 'string' ? incomingSettings.upiQr.slice(0, 400000) : '',
     receiptFooter: String(incomingSettings.receiptFooter ?? DEFAULT_SETTINGS.receiptFooter).replace('Thank you! Phir milenge ☕', 'Dhanyavaad! Phir milenge!').slice(0, 150)
     };
     const products = Array.isArray(raw.products) ? raw.products.filter(product => product && product.name).map(normalizeProduct) : defaults.products;
@@ -447,7 +453,8 @@
       customerName: String(rawDraft.customerName || '').slice(0, 80),
       note: String(rawDraft.note || '').slice(0, 500),
       discount: Math.max(0, roundMoney(rawDraft.discount)),
-      paymentMethod: ['cash', 'upi', 'card'].includes(rawDraft.paymentMethod) ? rawDraft.paymentMethod : 'cash'
+      paymentMethod: ['cash', 'upi', 'card'].includes(rawDraft.paymentMethod) ? rawDraft.paymentMethod : 'cash',
+      payMode: rawDraft.payMode === 'online' ? 'online' : 'offline'
     };
     return {
       version: APP_VERSION,
@@ -798,6 +805,7 @@
           <span class="status-dot"></span><span>${offline ? 'Offline · saved locally' : closed ? 'Dukaan band' : 'Dukaan khuli'}</span>
         </div>
         ${showNewOrderButton && PANEL === 'admin' ? `<button class="btn btn-primary btn-sm" data-action="navigate" data-view="new-order">${icon('plus', 15)} Naya order</button>` : ''}
+        ${PANEL === 'admin' ? `<button class="btn btn-secondary btn-sm" data-action="open-import">${icon('qr', 15)} Order lo</button>` : ''}
         ${PANEL === 'admin' ? `<button class="icon-button" data-action="navigate" data-view="settings" aria-label="Settings kholo" title="Settings">${icon('settings', 17)}</button>` : ''}
       </div>`;
   }
@@ -1009,7 +1017,13 @@
         </details>
         <div class="payment-section">
           <span class="field-label">Dete waqt paisa</span>
-          <div class="payment-options">${paymentOptionsHtml(state.draft.paymentMethod)}</div>
+          ${PANEL === 'customer'
+            ? `<div class="pay-mode-grid">
+                 <button class="pay-mode${state.draft.payMode === 'online' ? ' active' : ''}" data-action="set-pay-mode" data-value="online">${icon('upi', 18)}<strong>Online</strong><span>UPI se abhi paisa, 5 minute mein taiyar</span></button>
+                 <button class="pay-mode${state.draft.payMode === 'offline' ? ' active' : ''}" data-action="set-pay-mode" data-value="offline">${icon('cash', 18)}<strong>Offline</strong><span>Counter par paisa dena hai</span></button>
+               </div>
+               <div class="pickup-note">${icon('bag', 14)} Pickup hai - dukaan se khud lena hai. Delivery nahi.</div>`
+            : `<div class="payment-options">${paymentOptionsHtml(state.draft.paymentMethod)}</div>`}
         </div>
         <div class="cart-totals">${cartTotalsHtml()}</div>
         <div class="print-after-row">
@@ -1688,6 +1702,31 @@
   }
 
   /* Settings */
+  function readQrImage(file) {
+    return new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 640;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.onerror = () => resolve('');
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderSettings() {
     const settings = state.settings;
     const printerStatus = getDirectPrinterStatus();
@@ -1701,7 +1740,9 @@
               <div class="field full-width"><label for="settingsCafeName">Dukaan ka naam</label><input id="settingsCafeName" class="input" value="${esc(settings.cafeName)}" maxlength="80" required></div>
               <div class="field full-width"><label for="settingsTagline">Tagline</label><input id="settingsTagline" class="input" value="${esc(settings.tagline)}" placeholder="Taza banao, garam serve karo" maxlength="120"></div>
               <div class="field full-width"><label for="settingsAddress">Address</label><textarea id="settingsAddress" class="textarea" placeholder="Dukaan, area, sheher" maxlength="250">${esc(settings.address)}</textarea></div>
-              <div class="field"><label for="settingsPhone">Phone number</label><input id="settingsPhone" class="input" type="tel" value="${esc(settings.phone)}" placeholder="Dukaan ka number" maxlength="40"></div>
+              <div class="field"><label for="settingsUpi">UPI id (online payment ke liye)</label><input id="settingsUpi" class="input" value="${esc(settings.upiId || '')}" placeholder="dukaan@upi" maxlength="60"><span class="field-hint">Customer Online chune to yeh UPI QR dikhega. Baad mein asli UPI id daal do.</span></div>
+            <div class="field"><label for="settingsUpiQr">UPI QR photo (optional)</label><input id="settingsUpiQr" class="input" type="file" accept="image/*"><span class="field-hint">Dukaan ka UPI QR photo chuno. Online order par yahi dikhega. UPI id bhi set ho to QR ke neeche id likhi aayegi.</span><div id="upiQrPreview" class="upi-qr-preview">${settings.upiQr ? `<img src="${settings.upiQr}" alt="UPI QR"><button type="button" class="text-button" data-action="clear-upi-qr">QR hatao</button>` : ''}</div></div>
+            <div class="field"><label for="settingsPhone">Phone number</label><input id="settingsPhone" class="input" type="tel" value="${esc(settings.phone)}" placeholder="Dukaan ka number" maxlength="40"></div>
               <div class="field"><label for="settingsGstin">GSTIN <span style="font-weight:400">(optional)</span></label><input id="settingsGstin" class="input" value="${esc(settings.gstin)}" placeholder="Khali chhod do" maxlength="40"></div>
               <div class="field full-width"><label for="settingsFooter">Parchi ke neeche ki line</label><input id="settingsFooter" class="input" value="${esc(settings.receiptFooter)}" maxlength="150"></div>
             </div>
@@ -1796,6 +1837,8 @@
     if (!Number.isFinite(tax) || tax < 0 || tax > 100) return toast('Tax 0 se 100 ke beech rakho.', 'error');
     state.settings.printerWidth = width === '58' ? '58' : '80';
     state.settings.taxPercent = roundMoney(tax);
+    const upiField = document.getElementById('settingsUpi');
+    if (upiField) state.settings.upiId = upiField.value.trim().slice(0, 60);
     state.settings.autoPrintKitchen = document.getElementById('settingsAutoPrint').checked;
     state.settings.kitchenShowPrices = document.getElementById('settingsKitchenPrices').checked;
     state.settings.receiptFontSize = document.getElementById('settingsReceiptTextSize').value;
@@ -1897,7 +1940,10 @@
       tableNo: state.draft.tableNo.trim(),
       customerName: state.draft.customerName.trim(),
       note: state.draft.note.trim(),
-      paymentMethod: state.draft.paymentMethod,
+      paymentMethod: state.draft.payMode === 'online' ? 'upi' : 'cash',
+      payMode: state.draft.payMode === 'online' ? 'online' : 'offline',
+      code: orderCode(),
+      source: PANEL === 'customer' ? 'customer-qr' : 'admin',
       status: 'preparing',
       items: items.map(({ product, qty }) => ({
         productId: product.id,
@@ -1956,25 +2002,56 @@
       <div class="modal-footer"><button class="btn btn-secondary" data-action="view-order" data-id="${esc(order.id)}">Order dekho</button><button class="btn btn-primary" data-action="close-modal">Keep taking orders ${icon('arrowRight', 15)}</button></div>`);
   }
 
+  function orderCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function orderPayload(order) {
+    const items = order.items.map(item => `${item.productId}x${item.qty}`).join(',');
+    return `AAROHI|1|${order.code}|${order.payMode}|${Math.round(order.total)}|${items}`;
+  }
+
+  function qrImage(data, size = 260) {
+    return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=6&data=${encodeURIComponent(data)}`;
+  }
+
+  function upiLink(order) {
+    const upi = String(state.settings.upiId || '').trim();
+    if (!upi) return '';
+    const params = new URLSearchParams({
+      pa: upi,
+      pn: state.settings.cafeName || 'Aarohi Momos Cafe',
+      am: String(Math.round(order.total)),
+      cu: 'INR',
+      tn: `Order ${order.code}`
+    });
+    return `upi://pay?${params.toString()}`;
+  }
+
   function showCustomerOrderSuccess(order) {
-    const number = invoiceOrderNumber(order.number);
+    const payload = orderPayload(order);
+    const online = order.payMode === 'online';
+    const upi = online ? upiLink(order) : '';
     showModal(`
-      <div class="modal-header"><div><h2>Order pakka ho gaya</h2><p>${number} kitchen ke liye taiyar hai.</p></div><button class="modal-close" data-action="close-modal" aria-label="Band karo">${icon('x', 18)}</button></div>
+      <div class="modal-header"><div><h2>Order taiyar hai</h2><p>Code <strong>${esc(order.code)}</strong> · ${online ? 'Online payment' : 'Counter par paisa'}</p></div><button class="modal-close" data-action="close-modal" aria-label="Band karo">${icon('x', 18)}</button></div>
       <div class="modal-body">
-        <div class="success-content">
-          <div class="success-icon">${icon('check', 32)}</div>
-          <h3>Parchi WhatsApp par bhejo</h3>
-          <p>Dukaan wale ko parchi chahiye. Neeche wala button dabao, WhatsApp khulega, parchi ki PDF saath judi hogi.</p>
-          <div class="success-order-summary"><div><span>${orderTypeLabel(order.orderType)} · ${esc(order.tableNo ? 'Table ' + order.tableNo : cleanReceiptText(order.customerName) || 'Customer')}</span><strong>${orderItemCount(order)} item · ${paymentLabel(order.paymentMethod)}</strong></div><div style="text-align:right"><span>Dena hai</span><strong>${money(order.total)}</strong></div></div>
-          <div class="success-print-actions">
-            <button class="btn btn-whatsapp btn-lg" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="kitchen">${whatsappIcon(17)} Parchi bhejo</button>
+        <div class="customer-qr">
+          ${online ? (state.settings.upiQr
+            ? `<div class="qr-block"><div class="qr-title">Pehle paisa - UPI se</div><img class="qr-img" alt="UPI payment QR" src="${state.settings.upiQr}"><div class="qr-sub">${money(order.total)}${state.settings.upiId ? ` · ${esc(state.settings.upiId)}` : ''}</div></div>`
+            : upi
+              ? `<div class="qr-block"><div class="qr-title">Pehle paisa - UPI se</div><img class="qr-img" alt="UPI payment QR" src="${qrImage(upi, 240)}"><div class="qr-sub">${money(order.total)} · ${esc(state.settings.upiId)}</div></div>`
+              : `<div class="qr-block qr-missing"><div class="qr-title">UPI set nahi hai</div><p>Dukaan ko admin settings mein UPI id ya UPI QR lagana hai. Tab tak counter par paisa de do.</p></div>`) : ''}
+          <div class="qr-block">
+            <div class="qr-title">${online ? 'Phir yeh order QR counter par dikhao' : 'Yeh order QR counter par dikhao'}</div>
+            <img class="qr-img" alt="Order QR" src="${qrImage(payload, 260)}">
+            <div class="qr-sub">Code: <strong>${esc(order.code)}</strong> · ${money(order.total)}</div>
           </div>
-          <div class="success-print-actions">
-            <button class="btn btn-secondary" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="bill">${whatsappIcon(15)} Bill bhejo</button>
-            <button class="btn btn-secondary" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen">${icon('printer', 15)} Print karo</button>
-          </div>
-          <p class="share-hint">Aapka order isi phone mein save hai. Dukaan ke phone par apne aap nahi jata - parchi WhatsApp se hi pahunchti hai.</p>
         </div>
+        <div class="qr-items">${order.items.map(item => `<div class="qr-item"><span>${item.qty} × ${esc(item.name)}</span><strong>${money(item.price * item.qty)}</strong></div>`).join('')}<div class="qr-item qr-total"><span>Total</span><strong>${money(order.total)}</strong></div></div>
+        <div class="notice" style="margin-top:12px">${icon('info', 15)}<span>Dukaan wale is QR ko scan karke order apne app mein le lenge. ${online ? 'Paisa UPI se dukaan ko chala jayega.' : 'Paisa counter par dena hai.'} Pickup - takriban 5 minute.</span></div>
       </div>
       <div class="modal-footer"><button class="btn btn-primary" data-action="close-modal">Naya order lo ${icon('arrowRight', 15)}</button></div>`);
   }
@@ -2025,6 +2102,137 @@
       <div class="modal-header"><div><h2>Order details</h2><p>${shortDate(order.dayKey)} · ${orderTypeLabel(order.orderType)}</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon('x', 18)}</button></div>
       <div class="modal-body">${orderDetailHtml(order)}</div>
       <div class="modal-footer">${actions}</div>`, 'wide');
+  }
+
+  let pendingImport = null;
+  let scanStream = null;
+
+  function openImportModal() {
+    pendingImport = null;
+    showModal(`
+      <div class="modal-header"><div><h2>Order lo</h2><p>Customer ka order QR scan karo, ya code type karo.</p></div><button class="modal-close" data-action="close-modal" aria-label="Band karo">${icon('x', 18)}</button></div>
+      <div class="modal-body">
+        <div class="notice">${icon('info', 16)}<span>Server nahi hai. Customer ka order sirf QR se aata hai - scan karke apne app mein lo.</span></div>
+        <div id="scanBox" class="scan-box"><div class="scan-hint">Camera se QR scan karo</div><video id="scanVideo" playsinline muted></video></div>
+        <div class="import-actions"><button class="btn btn-primary" data-action="start-scan">${icon('search', 16)} Camera se scan karo</button></div>
+        <div class="field" style="margin-top:14px"><label for="importCode">Ya code type karo</label><input id="importCode" class="input" placeholder="jaise K7Q2M9" maxlength="120"><span class="field-hint">Customer ke screen par jo code likha hai.</span></div>
+        <div id="importPreview"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-action="close-modal">Band karo</button><button class="btn btn-primary" id="importLookup" data-action="import-lookup">Order dhundo</button></div>`);
+    const input = document.getElementById('importCode');
+    if (input) input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); lookupImport(input.value); } });
+  }
+
+  function parsePayload(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return null;
+    if (raw.startsWith('AAROHI|')) {
+      const parts = raw.split('|');
+      if (parts.length < 6) return null;
+      return { code: parts[2], payMode: parts[3] === 'online' ? 'online' : 'offline', total: Number(parts[4]) || 0, items: parts[5] };
+    }
+    const code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length >= 4) return { code, payMode: 'offline', total: 0, items: '' };
+    return null;
+  }
+
+  function lookupImport(text) {
+    const parsed = parsePayload(text);
+    const box = document.getElementById('importPreview');
+    if (!box) return;
+    if (!parsed) { box.innerHTML = `<div class="notice notice-red">${icon('alert', 15)}<span>Yeh code samajh nahi aaya. Dobara check karo.</span></div>`; return; }
+    const items = parsed.items
+      ? parsed.items.split(',').map(part => {
+        const [id, qty] = part.split('x');
+        const product = getProduct(id);
+        return { productId: id, name: product ? product.name : id, price: product ? product.price : 0, qty: Number(qty) || 1 };
+      })
+      : [];
+    const total = items.reduce((sum, item) => sum + item.price * item.qty, 0) || parsed.total;
+    pendingImport = { code: parsed.code, payMode: parsed.payMode, items, total };
+    box.innerHTML = `<div class="import-card"><div class="import-head"><strong>Code ${esc(parsed.code)}</strong><span>${parsed.payMode === 'online' ? 'Online' : 'Offline'} · ${money(total)}</span></div>
+      ${items.length ? items.map(item => `<div class="qr-item"><span>${item.qty} × ${esc(item.name)}</span><strong>${money(item.price * item.qty)}</strong></div>`).join('') : '<div class="qr-item"><span>Item detail QR mein nahi mila - total hi mila</span><strong>' + money(total) + '</strong></div>'}
+      <div class="notice" style="margin-top:10px">${icon('checkCircle', 15)}<span>Yeh asli order lagta hai? Accept karne par kitchen board par chala jayega.</span></div></div>`;
+    const btn = document.getElementById('importLookup');
+    if (btn) { btn.textContent = 'Order accept karo'; btn.setAttribute('data-action', 'import-accept'); }
+  }
+
+  async function startQrScan() {
+    const video = document.getElementById('scanVideo');
+    if (!video) return;
+    if (!('BarcodeDetector' in window)) {
+      toast('Is browser mein camera scan nahi hai. Code type kar lo.', 'info');
+      return;
+    }
+    try {
+      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      video.srcObject = scanStream;
+      video.classList.add('live');
+      await video.play();
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      const tick = async () => {
+        if (!scanStream) return;
+        try {
+          const found = await detector.detect(video);
+          if (found && found.length) {
+            const value = found[0].rawValue;
+            stopScan();
+            const input = document.getElementById('importCode');
+            if (input) input.value = value;
+            lookupImport(value);
+            return;
+          }
+        } catch (error) { /* keep scanning */ }
+        setTimeout(tick, 400);
+      };
+      tick();
+    } catch (error) {
+      toast('Camera nahi khula. Code type kar lo.', 'error');
+      stopScan();
+    }
+  }
+
+  function stopScan() {
+    if (scanStream) { scanStream.getTracks().forEach(track => track.stop()); scanStream = null; }
+    const video = document.getElementById('scanVideo');
+    if (video) { video.srcObject = null; video.classList.remove('live'); }
+  }
+
+  function acceptImportedOrder() {
+    if (!pendingImport) return;
+    const today = todayKey();
+    const day = getDayRecord(today, true);
+    const number = Math.max(day.nextOrderNumber || 1, ...ordersForDay(today).map(order => order.number + 1), 1);
+    const items = pendingImport.items.length ? pendingImport.items : [];
+    if (!items.length) return toast('Item detail ke bina order accept nahi hoga. QR dobara scan karo.', 'error');
+    const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const tax = roundMoney(subtotal * state.settings.taxPercent / 100);
+    const order = {
+      id: uid('order'),
+      number,
+      invoiceNo: `INV-${today.replace(/-/g, '')}-${String(number).padStart(3, '0')}`,
+      dayKey: today,
+      createdAt: new Date().toISOString(),
+      readyAt: null, deliveredAt: null, cancelledAt: null, cancelReason: '',
+      orderType: 'takeaway',
+      tableNo: '',
+      customerName: '',
+      note: '',
+      paymentMethod: pendingImport.payMode === 'online' ? 'upi' : 'cash',
+      payMode: pendingImport.payMode,
+      code: pendingImport.code,
+      source: 'customer-qr',
+      status: 'preparing',
+      items: items.map(item => ({ productId: item.productId, name: item.name, price: item.price, qty: item.qty, icon: '🥟', category: '' })),
+      subtotal, discount: 0, taxRate: state.settings.taxPercent, tax, total: roundMoney(subtotal + tax)
+    };
+    state.orders.push(order);
+    day.nextOrderNumber = number + 1;
+    saveState();
+    stopScan();
+    closeModal();
+    renderAll();
+    toast(`Order ${order.code} accept ho gaya - ${invoiceOrderNumber(order.number)}.`, 'success');
   }
 
   function markOrderReady(id) {
@@ -3037,6 +3245,12 @@
         break;
       case 'set-order-type': state.draft.orderType = value === 'takeaway' ? 'takeaway' : 'dine-in'; saveState(); renderCart(); break;
       case 'set-payment': state.draft.paymentMethod = value; saveState(); renderCart(); break;
+      case 'set-pay-mode': state.draft.payMode = value === 'online' ? 'online' : 'offline'; saveState(); renderCart(); break;
+      case 'open-import': openImportModal(); break;
+      case 'clear-upi-qr': state.settings.upiQr = ''; saveState(); renderMain(); toast('UPI QR hata diya.', 'info'); break;
+      case 'import-lookup': lookupImport(document.getElementById('importCode')?.value || ''); break;
+      case 'import-accept': acceptImportedOrder(); break;
+      case 'start-scan': startQrScan(); break;
       case 'toggle-extras': ui.extrasOpen = !ui.extrasOpen; break;
       case 'open-cart': openCart(); break;
       case 'close-cart': closeCart(); break;
@@ -3129,6 +3343,19 @@
   }
 
   function handleChange(event) {
+    if (event.target && event.target.id === 'settingsUpiQr') {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      readQrImage(file).then(dataUrl => {
+        if (!dataUrl) return toast('Yeh photo padh nahi paaye. Doosri photo try karo.', 'error');
+        state.settings.upiQr = dataUrl;
+        saveState();
+        const box = document.getElementById('upiQrPreview');
+        if (box) box.innerHTML = `<img src="${dataUrl}" alt="UPI QR"><button type="button" class="text-button" data-action="clear-upi-qr">QR hatao</button>`;
+        toast('UPI QR lag gaya. Online order par dikhega.', 'success');
+      });
+      return;
+    }
     const target = event.target;
     const change = target.dataset.change;
     if (change === 'print-after') {
@@ -3231,7 +3458,11 @@
     });
   }
 
-  if (PANEL === 'admin') ui.view = 'orders';
+  if (PANEL === 'admin') {
+    ui.view = 'orders';
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if (manifestLink) manifestLink.setAttribute('href', 'manifest-admin.webmanifest');
+  }
   renderAll();
   if (window.ThermalPrinter && state.settings.directPrintEnabled) {
     ThermalPrinter.restoreSavedPrinter(state.settings.directBaudRate).then(status => {

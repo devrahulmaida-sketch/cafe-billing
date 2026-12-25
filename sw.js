@@ -1,4 +1,4 @@
-const CACHE_NAME = 'counter-cafe-billing-v1.5.0';
+const CACHE_NAME = 'counter-cafe-billing-v2.0.0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './app.js',
   './thermal-printer.js',
   './manifest.webmanifest',
+  './manifest-admin.webmanifest',
   './icon.svg',
   './icon-192.png',
   './icon-512.png'
