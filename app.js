@@ -738,7 +738,7 @@
     const navHtml = navItemsForPanel().map((item, index) => {
       const active = ui.view === item.view;
       const count = item.view === 'orders' && activeCount ? `<span class="nav-count">${activeCount}</span>` : '';
-      const section = index === 0 ? '<div class="sidebar-section-label">Workspace</div>' : index === 5 ? '<div class="sidebar-section-label" style="margin-top:22px">System</div>' : '';
+      const section = index === 0 ? '<div class="sidebar-section-label">Dukaan</div>' : index === 5 ? '<div class="sidebar-section-label" style="margin-top:22px">System</div>' : '';
       return `${section}<button class="nav-item${active ? ' active' : ''}" data-action="navigate" data-view="${item.view}" ${active ? 'aria-current="page"' : ''}>
         ${icon(item.icon, 19)}<span>${esc(item.label)}</span>${count}
       </button>`;
@@ -749,7 +749,7 @@
         <div class="brand-mark">${icon('cup', 23)}</div>
         <div class="brand-copy">
           <div class="brand-name">counter.</div>
-          <div class="brand-subtitle">CAFE BILLING</div>
+          <div class="brand-subtitle">ORDER AUR BILL</div>
         </div>
       </div>
       <nav class="sidebar-nav">${navHtml}</nav>
@@ -773,7 +773,7 @@
 
   function saveStatusHtml() {
     if (storageFailed) return `${icon('alert', 14)}<span>Could not save · take a backup</span>`;
-    return `${icon('shield', 14)}<span>Saved on this device</span>`;
+    return `${icon('shield', 14)}<span>Isi phone mein save</span>`;
   }
 
   function renderSaveStatus() {
@@ -830,7 +830,7 @@
         <strong>${money(draftTotals().total)}</strong>
         <span>${items.reduce((sum, item) => sum + item.qty, 0)} item${items.reduce((sum, item) => sum + item.qty, 0) === 1 ? '' : 's'} in current order</span>
       </span>
-      <span class="mobile-cart-action">View order ${icon('arrowRight', 16)}</span>
+      <span class="mobile-cart-action">Order dekho ${icon('arrowRight', 16)}</span>
     </button>`;
   }
 
@@ -839,7 +839,7 @@
     if (ui.view === 'new-order') main.innerHTML = renderNewOrder();
     else if (ui.view === 'orders') main.innerHTML = renderOrders();
     else if (ui.view === 'history') main.innerHTML = renderHistory();
-    else if (ui.view === 'reports') main.innerHTML = renderReports();
+    else if (ui.view === 'reports') main.innerHTML = renderHisaab();
     else if (ui.view === 'menu') main.innerHTML = renderMenuManagement();
     else if (ui.view === 'settings') main.innerHTML = renderSettings();
   }
@@ -922,7 +922,7 @@
 
   function menuMetaHtml() {
     const count = filteredProducts().length;
-    return `<span>${count} product${count === 1 ? '' : 's'}</span><span>${ui.category === 'Saare item' ? 'Tap + to add' : esc(ui.category)}</span>`;
+    return `<span>${count} item</span><span>${ui.category === 'Saare item' ? '+ dabao' : esc(ui.category)}</span>`;
   }
 
   function cartItemsHtml() {
@@ -930,8 +930,8 @@
     if (!items.length) {
       return `<div class="cart-empty">
         <div class="cart-empty-icon">${icon('cup', 21)}</div>
-        <strong>Your order is empty</strong>
-        <p>Tap a product to add it here.<br>Your current order is saved automatically.</p>
+        <strong>Order khali hai</strong>
+        <p>Item tap karo, yahan aayega.<br>Order apne aap save hota hai.</p>
       </div>`;
     }
     return items.map(({ product, qty, lineTotal }) => `<div class="cart-item">
@@ -952,11 +952,11 @@
 
   function cartTotalsHtml() {
     const totals = draftTotals();
-    const hasDiscount = state.draft.discount > 0;
+    const hasChhoot = state.draft.discount > 0;
     return `<div class="total-row"><span>Subtotal</span><strong id="cartSubtotal">${money(totals.subtotal)}</strong></div>
-      <div class="total-row" id="cartDiscountRow" ${hasDiscount ? '' : 'style="display:none"'}><span>Discount</span><strong id="cartDiscount">− ${money(totals.discount)}</strong></div>
+      <div class="total-row" id="cartChhootRow" ${hasChhoot ? '' : 'style="display:none"'}><span>Chhoot</span><strong id="cartChhoot">− ${money(totals.discount)}</strong></div>
       <div class="total-row" id="cartTaxRow" ${totals.taxRate > 0 ? '' : 'style="display:none"'}><span>GST / tax (${totals.taxRate}%)</span><strong id="cartTax">${money(totals.tax)}</strong></div>
-      <div class="total-row grand-total"><span>Total to collect</span><strong id="cartTotal">${money(totals.total)}</strong></div>`;
+      <div class="total-row grand-total"><span>Total lena hai</span><strong id="cartTotal">${money(totals.total)}</strong></div>`;
   }
 
   function paymentOptionsHtml(selected, action = 'set-payment', orderId = '') {
@@ -972,9 +972,9 @@
     const extrasOpen = ui.extrasOpen || Boolean(state.draft.note) || state.draft.discount > 0;
     return `
       <div class="cart-header">
-        <div class="cart-heading"><h2>Current order</h2><span class="chip chip-neutral">Draft</span></div>
+        <div class="cart-heading"><h2>Abhi ka order</h2><span class="chip chip-neutral">Chalta hua</span></div>
         <div class="cart-header-actions">
-          ${itemCount ? `<button class="btn-ghost btn-sm" style="border:0;padding:6px" data-action="clear-cart" aria-label="Clear current order" title="Clear order">${icon('trash', 16)}</button>` : ''}
+          ${itemCount ? `<button class="btn-ghost btn-sm" style="border:0;padding:6px" data-action="clear-cart" aria-label="Clear current order" title="Order khali karo">${icon('trash', 16)}</button>` : ''}
           <button class="cart-close icon-button" data-action="close-cart" aria-label="Close current order">${icon('x', 17)}</button>
         </div>
       </div>
@@ -986,34 +986,34 @@
         <div class="order-fields">
           <div class="field">
             <label for="tableNo">Table no.</label>
-            <input id="tableNo" class="input" data-draft-field="tableNo" value="${esc(state.draft.tableNo)}" placeholder="Optional" maxlength="30">
+            <input id="tableNo" class="input" data-draft-field="tableNo" value="${esc(state.draft.tableNo)}" placeholder="Khali chhod do" maxlength="30">
           </div>
           <div class="field">
-            <label for="customerName">Customer name</label>
-            <input id="customerName" class="input" data-draft-field="customerName" value="${esc(state.draft.customerName)}" placeholder="Optional" maxlength="80">
+            <label for="customerName">Customer ka naam</label>
+            <input id="customerName" class="input" data-draft-field="customerName" value="${esc(state.draft.customerName)}" placeholder="Khali chhod do" maxlength="80">
           </div>
         </div>
         <div class="cart-items">${cartItemsHtml()}</div>
         <details class="order-extras"${extrasOpen ? ' open' : ''}>
-          <summary data-action="toggle-extras">${icon('note', 13)} Add note or discount</summary>
+          <summary data-action="toggle-extras">${icon('note', 13)} Note ya chhoot daalo</summary>
           <div class="extras-fields">
             <div class="field">
               <label for="orderNote">Kitchen note</label>
-              <textarea id="orderNote" class="textarea" data-draft-field="note" placeholder="Less spicy, no onion…" maxlength="500">${esc(state.draft.note)}</textarea>
+              <textarea id="orderNote" class="textarea" data-draft-field="note" placeholder="Kam mirchi, pyaaz nahi…" maxlength="500">${esc(state.draft.note)}</textarea>
             </div>
             <div class="field">
-              <label for="discount">Discount</label>
+              <label for="discount">Chhoot</label>
               <div class="input-with-suffix"><input id="discount" class="input" type="number" min="0" max="${totals.subtotal}" step="1" inputmode="decimal" data-draft-field="discount" value="${state.draft.discount || ''}"><span class="input-suffix">₹</span></div>
             </div>
           </div>
         </details>
         <div class="payment-section">
-          <span class="field-label">Payment at handover</span>
+          <span class="field-label">Dete waqt paisa</span>
           <div class="payment-options">${paymentOptionsHtml(state.draft.paymentMethod)}</div>
         </div>
         <div class="cart-totals">${cartTotalsHtml()}</div>
         <div class="print-after-row">
-          <div class="print-after-label">${icon('printer', 17)}<div><strong>Print kitchen parchi</strong><span>After confirming this order</span></div></div>
+          <div class="print-after-label">${icon('printer', 17)}<div><strong>Parchi print karo</strong><span>Order pakka hone par</span></div></div>
           <label class="switch" aria-label="Automatically print kitchen parchi after order is confirmed">
             <input id="autoPrintKitchen" type="checkbox" data-change="print-after"${ui.printAfterSave ? ' checked' : ''}><span class="switch-track"></span>
           </label>
@@ -1036,16 +1036,16 @@
       <section class="menu-zone" aria-label="Product menu">
         <div class="menu-toolbar">
           <div class="search-field">${icon('search', 18)}
-            <input id="productSearch" class="input" type="search" value="${esc(ui.search)}" placeholder="Search chai, snacks, anything…" autocomplete="off" aria-label="Search products">
+            <input id="productSearch" class="input" type="search" value="${esc(ui.search)}" placeholder="Chai, momos, kuch bhi dhundo…" autocomplete="off" aria-label="Item dhundo">
             <span class="search-shortcut">/</span>
           </div>
-          <div class="today-mini">${icon('wallet', 16)}<span>Today</span><strong>${money(todaySummary.sales)}</strong></div>
+          <div class="today-mini">${icon('wallet', 16)}<span>Aaj</span><strong>${money(todaySummary.sales)}</strong></div>
         </div>
         <div id="categoryTabs" class="category-tabs">${categoryTabsHtml()}</div>
         <div id="menuMeta" class="menu-meta">${menuMetaHtml()}</div>
         <div id="productGrid" class="product-grid">${productCardsHtml()}</div>
       </section>
-      <aside id="cartPanel" class="cart-panel" aria-label="Current order">${cartHtml()}</aside>
+      <aside id="cartPanel" class="cart-panel" aria-label="Abhi ka order">${cartHtml()}</aside>
     </div>`;
   }
 
@@ -1079,8 +1079,8 @@
   function updateCartTotals() {
     const totals = draftTotals();
     const subtotal = document.getElementById('cartSubtotal');
-    const discountRow = document.getElementById('cartDiscountRow');
-    const discount = document.getElementById('cartDiscount');
+    const discountRow = document.getElementById('cartChhootRow');
+    const discount = document.getElementById('cartChhoot');
     const taxRow = document.getElementById('cartTaxRow');
     const tax = document.getElementById('cartTax');
     const total = document.getElementById('cartTotal');
@@ -1166,7 +1166,7 @@
         <button class="icon-button" data-action="share-whatsapp" data-id="${esc(order.id)}" data-type="kitchen" aria-label="Parchi WhatsApp par bhejo" title="Parchi WhatsApp">${whatsappIcon(16)}</button>
           ${closed ? '<span class="chip chip-neutral">Day closed</span>' : ready ?
             `<button class="btn btn-green btn-sm" data-action="deliver-order" data-id="${esc(order.id)}">${icon('check', 14)} Delivered</button>` :
-            `<button class="btn btn-primary btn-sm" data-action="ready-order" data-id="${esc(order.id)}">Mark ready ${icon('arrowRight', 13)}</button>`}
+            `<button class="btn btn-primary btn-sm" data-action="ready-order" data-id="${esc(order.id)}">Ready ho gaya ${icon('arrowRight', 13)}</button>`}
         </div>
       </div>
     </article>`;
@@ -1249,7 +1249,7 @@
   function desktopOrderTable(orders) {
     return `<div class="table-wrap desktop-order-table">
       <table class="data-table">
-        <thead><tr><th>Order</th><th>Items</th><th>Type / customer</th><th>Status</th><th>Payment</th><th>Total</th><th></th></tr></thead>
+        <thead><tr><th>Order</th><th>Item</th><th>Type / customer</th><th>Status</th><th>Payment</th><th>Total</th><th></th></tr></thead>
         <tbody>${orders.map(order => `<tr>
           <td><div class="table-primary">${invoiceOrderNumber(order.number)}</div><div class="table-secondary">${shortDate(order.dayKey)} · ${formatTime(order.createdAt)}</div></td>
           <td><div class="table-primary">${orderItemCount(order)} item${orderItemCount(order) === 1 ? '' : 's'}</div><div class="table-secondary" style="max-width:220px">${esc(itemsSummary(order))}</div></td>
@@ -1270,7 +1270,7 @@
           <div class="order-list-number"><strong>${invoiceOrderNumber(order.number)}</strong>${statusChip(order.status)}</div>
           <div class="order-list-meta">${shortDate(order.dayKey)} · ${formatTime(order.createdAt)} · ${orderTypeLabel(order.orderType)}${order.tableNo ? ` · Table ${esc(order.tableNo)}` : ''}</div>
         </div>
-        <button class="icon-button" style="width:32px;height:32px" data-action="view-order" data-id="${esc(order.id)}" aria-label="View order details">${icon('chevronRight', 16)}</button>
+        <button class="icon-button" style="width:32px;height:32px" data-action="view-order" data-id="${esc(order.id)}" aria-label="Order dekho details">${icon('chevronRight', 16)}</button>
       </div>
       <div class="order-list-items">${esc(itemsSummary(order, 3))}</div>
       <div class="order-list-bottom">
@@ -1295,9 +1295,9 @@
     return `
       <div class="content-toolbar">
         <div class="toolbar-filters">
-          <div class="search-field">${icon('search', 17)}<input id="historySearch" class="input" type="search" value="${esc(ui.historySearch)}" placeholder="Order no., name, or item…" autocomplete="off"></div>
+          <div class="search-field">${icon('search', 17)}<input id="historySearch" class="input" type="search" value="${esc(ui.historySearch)}" placeholder="Order no., naam ya item…" autocomplete="off"></div>
           <select class="select" data-change="history-date" aria-label="Filter orders by date">
-            <option value="today"${ui.historyDate === 'today' ? ' selected' : ''}>Today</option>
+            <option value="today"${ui.historyDate === 'today' ? ' selected' : ''}>Aaj</option>
             <option value="yesterday"${ui.historyDate === 'yesterday' ? ' selected' : ''}>Yesterday</option>
             <option value="week"${ui.historyDate === 'week' ? ' selected' : ''}>Last 7 days</option>
             <option value="month"${ui.historyDate === 'month' ? ' selected' : ''}>This month</option>
@@ -1305,7 +1305,7 @@
           </select>
           <select class="select" data-change="history-status" aria-label="Filter orders by status">
             <option value="all"${ui.historyStatus === 'all' ? ' selected' : ''}>All statuses</option>
-            <option value="delivered"${ui.historyStatus === 'delivered' ? ' selected' : ''}>Delivered</option>
+            <option value="delivered"${ui.historyStatus === 'delivered' ? ' selected' : ''}>De diya</option>
             <option value="active"${ui.historyStatus === 'active' ? ' selected' : ''}>Active</option>
             <option value="cancelled"${ui.historyStatus === 'cancelled' ? ' selected' : ''}>Cancelled</option>
           </select>
@@ -1327,7 +1327,7 @@
     if (count) count.textContent = `${orders.length} order${orders.length === 1 ? '' : 's'} found · ${delivered.length} delivered · ${money(roundMoney(delivered.reduce((sum, order) => sum + order.total, 0)))} in sales`;
   }
 
-  /* Reports */
+  /* Hisaab */
   function paymentBreakdownHtml(payments, totalSales) {
     return `<div class="payment-list">
       ${['cash', 'upi', 'card'].map(method => {
@@ -1374,7 +1374,7 @@
       <h3>Dukan band kar rahe hain?</h3>
       <p>Close the counter to lock today's totals and save a proper daily record. You can print the closing slip for your accounts.</p>
       <div class="closing-actions">
-        <button class="btn btn-primary" data-action="close-day" data-date="${today}">${icon('lock', 15)} Close day & see total</button>
+        <button class="btn btn-primary" data-action="close-day" data-date="${today}">${icon('lock', 15)} Din band karo & see total</button>
       </div>
     </section>`;
   }
@@ -1386,7 +1386,7 @@
     const earlierOpen = getAllDayKeys().filter(key => key < today && !isDayClosed(key) && ordersForDay(key).length > 0);
     return `
       ${earlierOpen.length ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:center">${icon('history', 16)}<span>${earlierOpen.length} earlier business day${earlierOpen.length === 1 ? ' is' : 's are'} still open. Close ${earlierOpen.length === 1 ? 'it' : 'them'} from Daily history when ready.</span></div><button class="text-button" data-action="show-daily-history" style="white-space:nowrap">View days ${icon('arrowRight', 13)}</button></div>` : ''}
-      ${summary.activeCount ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:flex-start">${icon('clock', 16)}<span><strong>${summary.activeCount} order${summary.activeCount === 1 ? '' : 's'} still active.</strong> Sales and the day total will update after delivery.</span></div><button class="text-button" data-action="go-kitchen" style="white-space:nowrap">View orders ${icon('arrowRight', 13)}</button></div>` : ''}
+      ${summary.activeCount ? `<div class="notice notice-amber" style="margin-bottom:15px;justify-content:space-between;align-items:center"><div style="display:flex;gap:9px;align-items:flex-start">${icon('clock', 16)}<span><strong>${summary.activeCount} order${summary.activeCount === 1 ? '' : 's'} still active.</strong> Sales and the day total will update after delivery.</span></div><button class="text-button" data-action="go-kitchen" style="white-space:nowrap">Order dekhos ${icon('arrowRight', 13)}</button></div>` : ''}
       <div class="stats-grid">
         ${statCard('Total sale', money(summary.sales), 'wallet', 'Sirf de diye order', 'green')}
         ${statCard('De diye order', String(summary.orderCount), 'receipt', 'Ho gaya aur paisa mila', 'blue')}
@@ -1410,7 +1410,7 @@
             <h2 class="section-title">Day summary</h2>
             <div class="report-breakdown-list">
               <div class="breakdown-row"><span>Item subtotal</span><strong>${money(summary.subtotal)}</strong></div>
-              <div class="breakdown-row"><span>Discounts given</span><strong>${summary.discount ? `− ${money(summary.discount)}` : money(0)}</strong></div>
+              <div class="breakdown-row"><span>Chhoots given</span><strong>${summary.discount ? `− ${money(summary.discount)}` : money(0)}</strong></div>
               <div class="breakdown-row"><span>GST / tax collected</span><strong>${money(summary.tax)}</strong></div>
               <div class="breakdown-row"><span>Net sales</span><strong>${money(summary.sales)}</strong></div>
               <div class="breakdown-row"><span>Cancelled orders</span><strong>${summary.cancelledCount}</strong></div>
@@ -1488,7 +1488,7 @@
     if (!visibleRows.length) return emptyState('calendar', 'Is mahine koi kaam nahi', 'Doosra mahina chuno ya pehla order pakka karo.', '', true);
     return `<div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Date</th><th>Orders</th><th>Items</th><th>Sales</th><th>Cash / UPI / Card</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Orders</th><th>Item</th><th>Sales</th><th>Cash / UPI / Card</th><th></th></tr></thead>
         <tbody>${visibleRows.map(row => `<tr>
           <td><div class="table-primary">${shortDate(row.dateKey)}</div><div class="table-secondary">${dateFromKey(row.dateKey).toLocaleDateString('en-IN', { weekday: 'long' })}</div></td>
           <td>${row.orderCount}</td>
@@ -1544,7 +1544,7 @@
       <div id="monthlyReportContent">${monthlyReportContentHtml()}</div>`;
   }
 
-  function renderReports() {
+  function renderHisaab() {
     let content = '';
     if (ui.reportTab === 'today') content = todayReportHtml();
     else if (ui.reportTab === 'daily') content = dailyHistoryHtml();
@@ -1552,7 +1552,7 @@
     return `
       <div class="report-topline">
         <div class="tabs report-tabs">
-          <button class="tab-button${ui.reportTab === 'today' ? ' active' : ''}" data-action="set-report-tab" data-value="today">Today</button>
+          <button class="tab-button${ui.reportTab === 'today' ? ' active' : ''}" data-action="set-report-tab" data-value="today">Aaj</button>
           <button class="tab-button${ui.reportTab === 'daily' ? ' active' : ''}" data-action="set-report-tab" data-value="daily">Daily history</button>
           <button class="tab-button${ui.reportTab === 'monthly' ? ' active' : ''}" data-action="set-report-tab" data-value="monthly">Monthly report</button>
         </div>
@@ -1598,13 +1598,13 @@
     const available = state.products.filter(product => product.available).length;
     return `
       <div class="content-toolbar">
-        <div><h2 class="section-title">Your cafe menu</h2><p class="section-subtitle" id="menuManagementCount">${state.products.length} items · ${available} available · ${state.products.length - available} unavailable</p></div>
-        <button class="btn btn-primary" data-action="add-product-modal">${icon('plus', 16)} Add item</button>
+        <div><h2 class="section-title">Dukaan ka menu</h2><p class="section-subtitle" id="menuManagementCount">${state.products.length} item · ${available} available · ${state.products.length - available} nahi hai</p></div>
+        <button class="btn btn-primary" data-action="add-product-modal">${icon('plus', 16)} Item daalo</button>
       </div>
       <div class="menu-management-toolbar">
-        <div class="search-field">${icon('search', 17)}<input id="menuSearch" class="input" type="search" value="${esc(ui.menuSearch)}" placeholder="Find a menu item…" autocomplete="off"></div>
+        <div class="search-field">${icon('search', 17)}<input id="menuSearch" class="input" type="search" value="${esc(ui.menuSearch)}" placeholder="Item dhundo…" autocomplete="off"></div>
       </div>
-      ${state.orders.length === 0 && state.products.length ? `<div class="notice" style="margin-bottom:15px">${icon('info', 16)}<span>A sample cafe menu is included to get you started. Edit the prices and names, delete items you do not sell, or add your own.</span></div>` : ''}
+      ${state.orders.length === 0 && state.products.length ? `<div class="notice" style="margin-bottom:15px">${icon('info', 16)}<span>Sample menu pehle se daala hai. Rate aur naam badlo, jo nahi bechte wo hata do, ya apna item daalo.</span></div>` : ''}
       <div id="manageProductGrid" class="manage-product-grid">${manageProductGridHtml()}</div>`;
   }
 
@@ -1623,8 +1623,8 @@
         <input type="hidden" id="productId" value="${esc(product?.id || '')}">
         <div class="modal-body">
           <div class="form-grid">
-            <div class="field full-width"><label for="productName">Product name</label><input id="productName" class="input" value="${esc(product?.name || '')}" placeholder="e.g. Masala Chai" maxlength="100" required autofocus></div>
-            <div class="field"><label for="productPrice">Price</label><div class="input-with-suffix"><input id="productPrice" class="input" type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="${product ? product.price : ''}" placeholder="0" required><span class="input-suffix">₹</span></div></div>
+            <div class="field full-width"><label for="productName">Item ka naam</label><input id="productName" class="input" value="${esc(product?.name || '')}" placeholder="jaise Veg steam momos" maxlength="100" required autofocus></div>
+            <div class="field"><label for="productPrice">Rate</label><div class="input-with-suffix"><input id="productPrice" class="input" type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="${product ? product.price : ''}" placeholder="0" required><span class="input-suffix">₹</span></div></div>
             <div class="field"><label for="productCategory">Category</label><input id="productCategory" class="input" list="categorySuggestions" value="${esc(product?.category || 'Snacks')}" maxlength="50" required><datalist id="categorySuggestions">${categories.map(category => `<option value="${esc(category)}"></option>`).join('')}</datalist></div>
             <div class="field full-width"><label>Pick an icon</label><div class="emoji-picker">${EMOJI_CHOICES.map(emoji => `<button type="button" class="emoji-option${ui.selectedEmoji === emoji ? ' selected' : ''}" data-action="choose-emoji" data-emoji="${esc(emoji)}">${esc(emoji)}</button>`).join('')}</div></div>
             <div class="field full-width"><label for="productEmojiCustom">Or type your own emoji / short symbol</label><input id="productEmojiCustom" class="input" value="${esc(product?.icon || '')}" placeholder="🍽️" maxlength="12"></div>
@@ -1699,10 +1699,10 @@
           <form id="cafeSettingsForm" class="settings-form">
             <div class="form-grid">
               <div class="field full-width"><label for="settingsCafeName">Cafe name</label><input id="settingsCafeName" class="input" value="${esc(settings.cafeName)}" maxlength="80" required></div>
-              <div class="field full-width"><label for="settingsTagline">Tagline</label><input id="settingsTagline" class="input" value="${esc(settings.tagline)}" placeholder="Freshly made, warmly served" maxlength="120"></div>
-              <div class="field full-width"><label for="settingsAddress">Address</label><textarea id="settingsAddress" class="textarea" placeholder="Shop no., area, city" maxlength="250">${esc(settings.address)}</textarea></div>
-              <div class="field"><label for="settingsPhone">Phone number</label><input id="settingsPhone" class="input" type="tel" value="${esc(settings.phone)}" placeholder="Your cafe number" maxlength="40"></div>
-              <div class="field"><label for="settingsGstin">GSTIN <span style="font-weight:400">(optional)</span></label><input id="settingsGstin" class="input" value="${esc(settings.gstin)}" placeholder="Optional" maxlength="40"></div>
+              <div class="field full-width"><label for="settingsTagline">Tagline</label><input id="settingsTagline" class="input" value="${esc(settings.tagline)}" placeholder="Taza banao, garam serve karo" maxlength="120"></div>
+              <div class="field full-width"><label for="settingsAddress">Address</label><textarea id="settingsAddress" class="textarea" placeholder="Dukaan, area, sheher" maxlength="250">${esc(settings.address)}</textarea></div>
+              <div class="field"><label for="settingsPhone">Phone number</label><input id="settingsPhone" class="input" type="tel" value="${esc(settings.phone)}" placeholder="Dukaan ka number" maxlength="40"></div>
+              <div class="field"><label for="settingsGstin">GSTIN <span style="font-weight:400">(optional)</span></label><input id="settingsGstin" class="input" value="${esc(settings.gstin)}" placeholder="Khali chhod do" maxlength="40"></div>
               <div class="field full-width"><label for="settingsFooter">Receipt footer</label><input id="settingsFooter" class="input" value="${esc(settings.receiptFooter)}" maxlength="150"></div>
             </div>
             <div class="settings-save-row"><button class="btn btn-primary" type="submit">${icon('check', 15)} Save cafe details</button></div>
@@ -1763,7 +1763,7 @@
           <div class="help-steps">
             <div class="help-step"><span class="help-step-number">1</span><div><strong>Take the order</strong><p>Tap products, add a table or customer name, and confirm the order.</p></div></div>
             <div class="help-step"><span class="help-step-number">2</span><div><strong>Print & prepare</strong><p>Print the kitchen parchi. Mark the order ready, then delivered when handed over.</p></div></div>
-            <div class="help-step"><span class="help-step-number">3</span><div><strong>Close the day</strong><p>Open Sales & reports → Today and press Close day to save and print the total.</p></div></div>
+            <div class="help-step"><span class="help-step-number">3</span><div><strong>Close the day</strong><p>Open Sales & reports → Today and press Din band karo to save and print the total.</p></div></div>
           </div>
         </section>
         <section class="card settings-card install-card">
@@ -1938,7 +1938,7 @@
           <p>Give the parchi to your workers. Mark this order ready, then delivered after handing it to the customer.</p>
           <div class="success-order-summary"><div><span>${orderTypeLabel(order.orderType)} · ${esc(location)}</span><strong>${orderItemCount(order)} item${orderItemCount(order) === 1 ? '' : 's'} · ${paymentLabel(order.paymentMethod)}</strong></div><div style="text-align:right"><span>To collect on delivery</span><strong>${money(order.total)}</strong></div></div>
           <div class="success-print-actions">
-            <button class="btn btn-primary" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen">${icon('printer', 16)} Print kitchen parchi</button>
+            <button class="btn btn-primary" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen">${icon('printer', 16)} Parchi print karo</button>
             <button class="btn btn-secondary" data-action="print-order" data-id="${esc(order.id)}" data-type="bill">${icon('receipt', 16)} Print customer bill</button>
           </div>
           <div class="success-print-actions">
@@ -1953,7 +1953,7 @@
           <div style="text-align:center;margin-top:11px"><button class="text-button" data-action="preview-receipt" data-id="${esc(order.id)}" data-type="bill">${icon('file', 14)} Preview receipt layouts</button></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-action="view-order" data-id="${esc(order.id)}">View order</button><button class="btn btn-primary" data-action="close-modal">Keep taking orders ${icon('arrowRight', 15)}</button></div>`);
+      <div class="modal-footer"><button class="btn btn-secondary" data-action="view-order" data-id="${esc(order.id)}">Order dekho</button><button class="btn btn-primary" data-action="close-modal">Keep taking orders ${icon('arrowRight', 15)}</button></div>`);
   }
 
   function showCustomerOrderSuccess(order) {
@@ -1992,7 +1992,7 @@
       <div class="detail-items">${order.items.map(item => `<div class="detail-item"><span class="detail-item-name">${esc(item.name)}</span><span class="detail-item-qty">${item.qty} × ${money(item.price)}</span><span class="detail-item-total">${money(item.price * item.qty)}</span></div>`).join('')}</div>
       <div class="detail-totals">
         <div class="total-row"><span>Subtotal</span><strong>${money(order.subtotal)}</strong></div>
-        ${order.discount ? `<div class="total-row"><span>Discount</span><strong>− ${money(order.discount)}</strong></div>` : ''}
+        ${order.discount ? `<div class="total-row"><span>Chhoot</span><strong>− ${money(order.discount)}</strong></div>` : ''}
         ${order.taxRate ? `<div class="total-row"><span>GST / tax (${order.taxRate}%)</span><strong>${money(order.tax)}</strong></div>` : ''}
         <div class="total-row grand-total"><span>Total</span><strong>${money(order.total)}</strong></div>
         <div class="total-row" style="margin-top:10px"><span>${order.status === 'delivered' ? 'Paisa diya' : order.status === 'cancelled' ? 'Paisa' : 'Lena hai'}</span><strong>${paymentLabel(order.paymentMethod)}</strong></div>
@@ -2017,8 +2017,8 @@
     const canEdit = !isDayClosed(order.dayKey) && isActiveOrder(order);
     let actions = `<button class="btn btn-secondary" data-action="print-order" data-id="${esc(order.id)}" data-type="kitchen">${icon('printer', 15)} Parchi</button><button class="btn btn-secondary" data-action="print-order" data-id="${esc(order.id)}" data-type="bill">${icon('receipt', 15)} Bill</button>`;
     if (canEdit) {
-      if (order.status === 'preparing') actions += `<button class="btn btn-primary" data-action="ready-order" data-id="${esc(order.id)}">Mark ready</button>`;
-      if (order.status === 'ready') actions += `<button class="btn btn-green" data-action="deliver-order" data-id="${esc(order.id)}">${icon('check', 15)} Mark delivered</button>`;
+      if (order.status === 'preparing') actions += `<button class="btn btn-primary" data-action="ready-order" data-id="${esc(order.id)}">Ready ho gaya</button>`;
+      if (order.status === 'ready') actions += `<button class="btn btn-green" data-action="deliver-order" data-id="${esc(order.id)}">${icon('check', 15)} De diya</button>`;
       actions += `<button class="btn btn-danger-soft" data-action="cancel-order" data-id="${esc(order.id)}">Cancel</button>`;
     }
     showModal(`
@@ -2087,7 +2087,7 @@
     const summary = summarizeDay(dateKey);
     const day = getDayRecord(dateKey);
     const closed = isDayClosed(dateKey);
-    const closeButton = !closed ? `<button class="btn btn-primary" data-action="close-day" data-date="${dateKey}">${icon('lock', 15)} Close day</button>` : '';
+    const closeButton = !closed ? `<button class="btn btn-primary" data-action="close-day" data-date="${dateKey}">${icon('lock', 15)} Din band karo</button>` : '';
     const reopenButton = closed ? `<button class="btn btn-secondary" data-action="reopen-day" data-date="${dateKey}">${icon('unlock', 15)} Reopen</button>` : '';
     showModal(`
       <div class="modal-header"><div><h2>${esc(prettyDate(dateKey))}</h2><p>${closed ? `Closed at ${formatTime(day.closedAt)}` : 'Business day is open'} · ${state.settings.cafeName}</p></div><button class="modal-close" data-action="close-modal" aria-label="Close">${icon('x', 18)}</button></div>
@@ -2097,7 +2097,7 @@
         <div style="margin-top:18px"><h3 class="section-title" style="font-size:13px">Payments received</h3>${paymentBreakdownHtml(summary.payments, summary.sales)}</div>
         <div class="report-breakdown-list" style="margin-top:15px">
           <div class="breakdown-row"><span>Item subtotal</span><strong>${money(summary.subtotal)}</strong></div>
-          <div class="breakdown-row"><span>Discounts</span><strong>${summary.discount ? `− ${money(summary.discount)}` : money(0)}</strong></div>
+          <div class="breakdown-row"><span>Chhoots</span><strong>${summary.discount ? `− ${money(summary.discount)}` : money(0)}</strong></div>
           <div class="breakdown-row"><span>GST / tax</span><strong>${money(summary.tax)}</strong></div>
           <div class="breakdown-row"><span>Cancelled orders</span><strong>${summary.cancelledCount}</strong></div>
         </div>
@@ -2133,7 +2133,7 @@
         <div style="margin-top:17px"><h3 class="section-title" style="font-size:13px">Payment check</h3>${paymentBreakdownHtml(summary.payments, summary.sales)}</div>
         <div class="notice notice-green" style="margin-top:16px">${icon('shield', 17)}<span><strong>Everything is ready.</strong> ${summary.orderCount} delivered order${summary.orderCount === 1 ? '' : 's'} will be saved in daily and monthly reports. Cancelled orders: ${summary.cancelledCount}.</span></div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-action="close-modal">Keep counter open</button><button class="btn btn-primary" data-action="confirm-close-day" data-date="${dateKey}">${icon('lock', 15)} Close day & save total</button></div>`, 'wide');
+      <div class="modal-footer"><button class="btn btn-secondary" data-action="close-modal">Keep counter open</button><button class="btn btn-primary" data-action="confirm-close-day" data-date="${dateKey}">${icon('lock', 15)} Din band karo & save total</button></div>`, 'wide');
   }
 
   function closeDay(dateKey) {
@@ -2297,7 +2297,7 @@
         <div class="receipt-rule"></div>
         <div class="receipt-totals">
           <div class="receipt-total-line"><span>Subtotal · ${orderItemCount(order)} item${orderItemCount(order) === 1 ? '' : 's'}</span><strong>${receiptMoney(order.subtotal)}</strong></div>
-          ${order.discount ? `<div class="receipt-total-line"><span>Discount</span><strong>−${receiptMoney(order.discount)}</strong></div>` : ''}
+          ${order.discount ? `<div class="receipt-total-line"><span>Chhoot</span><strong>−${receiptMoney(order.discount)}</strong></div>` : ''}
           ${order.taxRate ? `<div class="receipt-total-line"><span>GST / tax (${order.taxRate}%)</span><strong>${receiptMoney(order.tax)}</strong></div>` : ''}
         </div>
         <div class="receipt-grand-total"><span>Total</span><strong>${receiptMoney(order.total)}</strong></div>
@@ -2340,7 +2340,7 @@
         <div class="receipt-rule"></div>
         <div class="receipt-totals">
           <div class="receipt-total-line"><span>Item subtotal</span><strong>${receiptMoney(summary.subtotal)}</strong></div>
-          <div class="receipt-total-line"><span>Discounts</span><strong>−${receiptMoney(summary.discount)}</strong></div>
+          <div class="receipt-total-line"><span>Chhoots</span><strong>−${receiptMoney(summary.discount)}</strong></div>
           <div class="receipt-total-line"><span>GST / tax</span><strong>${receiptMoney(summary.tax)}</strong></div>
           <div class="receipt-total-line"><span>Cancelled orders</span><strong>${summary.cancelledCount}</strong></div>
           <div class="receipt-total-line"><span>Active orders</span><strong>${summary.activeCount}</strong></div>
@@ -2761,7 +2761,7 @@
     if (directPrinterIsReady()) {
       try {
         await directPrintDay(dateKey, state.settings.printerWidth);
-        toast('Day closing slip seedha thermal printer par bhej di gayi. A4 print nahi hua.', 'success');
+        toast('Din ka hisaab slip seedha thermal printer par bhej di gayi. A4 print nahi hua.', 'success');
         return;
       } catch (error) {
         toast(`${ThermalPrinter.explainError(error)} Fixed-size browser print khol raha hoon.`, 'info');
@@ -2948,7 +2948,7 @@
           message: 'Restoring will replace the cafe details, menu, orders, and reports currently saved on this device. Download a backup of the current data first if you want to keep it.',
           confirmLabel: 'Restore & replace data',
           danger: true,
-          extraHtml: `<div class="import-summary"><div><strong>${pendingImportState.products.length}</strong><span>Menu items</span></div><div><strong>${pendingImportState.orders.length}</strong><span>Orders</span></div><div><strong>${Object.keys(pendingImportState.days).length}</strong><span>Day records</span></div></div><div class="notice">${icon('file', 15)}<span>${esc(pendingImportState.settings.cafeName)} · Backup file: ${esc(file.name)}</span></div>`,
+          extraHtml: `<div class="import-summary"><div><strong>${pendingImportState.products.length}</strong><span>Menu ke item</span></div><div><strong>${pendingImportState.orders.length}</strong><span>Order</span></div><div><strong>${Object.keys(pendingImportState.days).length}</strong><span>Din ka record</span></div></div><div class="notice">${icon('file', 15)}<span>${esc(pendingImportState.settings.cafeName)} · Backup file: ${esc(file.name)}</span></div>`,
           onConfirm: () => {
             const previousState = state;
             state = pendingImportState;
