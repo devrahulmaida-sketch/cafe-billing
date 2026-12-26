@@ -53,7 +53,7 @@
   --shadow-2: 0 16px 40px rgba(110, 66, 34, .16);
   --shadow-3: 0 -18px 50px rgba(70, 38, 16, .22);
   --inset: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(150, 104, 70, .1);
-  --sheen: linear-gradient(152deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .12) 48%, rgba(255, 255, 255, .04) 100%);
+  --sheen: linear-gradient(122deg, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, .2) 32%, rgba(255, 255, 255, .05) 58%, rgba(255, 255, 255, .16) 100%);
   --blur: 20px;
   --tap: 48px;
   color-scheme: light;
@@ -88,6 +88,8 @@ body::before {
     radial-gradient(460px 420px at 92% 40%, rgba(255, 116, 84, .45) 0%, rgba(255, 116, 84, 0) 70%),
     radial-gradient(520px 440px at -6% 56%, rgba(255, 190, 110, .6) 0%, rgba(255, 190, 110, 0) 68%),
     radial-gradient(560px 480px at 46% 86%, rgba(255, 140, 104, .45) 0%, rgba(255, 140, 104, 0) 72%),
+    radial-gradient(300px 300px at 26% 52%, rgba(255, 122, 46, .5) 0%, rgba(255, 122, 46, 0) 68%),
+    radial-gradient(280px 280px at 88% 74%, rgba(255, 150, 88, .45) 0%, rgba(255, 150, 88, 0) 70%),
     linear-gradient(172deg, #fff6ea 0%, #fde6d0 34%, #f9d3b8 68%, #f3c3a4 100%);
 }
 
