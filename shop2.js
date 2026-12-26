@@ -836,6 +836,7 @@
   function toast(message, isError) {
     var host = document.getElementById('toasts');
     if (!host) return;
+    while (host.children.length >= 2) host.removeChild(host.firstChild);
     var el = document.createElement('div');
     el.className = 'toast' + (isError ? ' err' : '');
     el.textContent = message;
