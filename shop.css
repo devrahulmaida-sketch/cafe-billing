@@ -907,7 +907,7 @@ svg { display: block; flex: 0 0 auto; }
   animation: toast-in .16s ease;
 }
 .toast.err { background: rgba(138, 47, 43, .94); }
-body.sheet-open .toasts { bottom: auto; top: calc(70px + env(safe-area-inset-top)); }
+body.sheet-open .toasts { display: none; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---------- misc ---------- */
