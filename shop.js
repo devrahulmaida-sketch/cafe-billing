@@ -38,6 +38,7 @@
       loading: 'Menu aa raha hai...', loadErr: 'Menu load nahi hua', loadErrSub: 'Internet check karke dobara try karo.',
       offline: 'Internet nahi hai', offlineSub: 'Purana menu dikha rahe hain. Order ke liye internet chahiye.',
       statusTitle: 'Order status', live: 'Live', offlineTag: 'Offline', lastCheck: 'Aakhri check',
+      chipNew: 'Naya', chipPreparing: 'Ban raha', chipReady: 'Taiyar', chipDelivered: 'De diya', chipCancelled: 'Cancel',
       s1: 'Aapne order diya', s2: 'Dukaan ne confirm kiya', s3: 'Ban raha hai', s4: 'Taiyar hai', s5: 'De diya',
       stNew: 'Dukaan ne confirm nahi kiya', stNewSub: 'Counter wale ko ye code dikhao. Confirm karte hi status badal jayega.',
       stPreparing: 'Ban raha hai', stPreparingSub: 'Aapka order kitchen mein hai.',
@@ -82,6 +83,7 @@
       loading: 'मेन्यू आ रहा है...', loadErr: 'मेन्यू लोड नहीं हुआ', loadErrSub: 'इंटरनेट चेक करके दोबारा ट्राई करो।',
       offline: 'इंटरनेट नहीं है', offlineSub: 'पुराना मेन्यू दिखा रहे हैं। ऑर्डर के लिए इंटरनेट चाहिए।',
       statusTitle: 'ऑर्डर स्टेटस', live: 'लाइव', offlineTag: 'ऑफलाइन', lastCheck: 'आखिरी चेक',
+      chipNew: 'नया', chipPreparing: 'बन रहा', chipReady: 'तैयार', chipDelivered: 'दे दिया', chipCancelled: 'कैंसल',
       s1: 'आपने ऑर्डर दिया', s2: 'दुकान ने कन्फर्म किया', s3: 'बन रहा है', s4: 'तैयार है', s5: 'दे दिया',
       stNew: 'दुकान ने कन्फर्म नहीं किया', stNewSub: 'काउंटर वाले को ये कोड दिखाओ। कन्फर्म करते ही स्टेटस बदल जाएगा।',
       stPreparing: 'बन रहा है', stPreparingSub: 'आपका ऑर्डर किचन में है।',
@@ -126,6 +128,7 @@
       loading: 'Loading the menu...', loadErr: 'Could not load the menu', loadErrSub: 'Check your connection and try again.',
       offline: 'You are offline', offlineSub: 'Showing the last saved menu. Ordering needs internet.',
       statusTitle: 'Order status', live: 'Live', offlineTag: 'Offline', lastCheck: 'Last checked',
+      chipNew: 'New', chipPreparing: 'Cooking', chipReady: 'Ready', chipDelivered: 'Done', chipCancelled: 'Cancelled',
       s1: 'You placed the order', s2: 'Shop confirmed', s3: 'Being made', s4: 'Ready', s5: 'Handed over',
       stNew: 'Shop has not confirmed yet', stNewSub: 'Show this code at the counter. The status changes as soon as they confirm.',
       stPreparing: 'Being made', stPreparingSub: 'Your order is in the kitchen.',
@@ -645,17 +648,26 @@
     return html + '</div>';
   }
 
-  function statusCardHtml() {
+  var TONES = { new: 'new', preparing: 'preparing', ready: 'ready', delivered: 'delivered', cancelled: 'cancelled' };
+
+  function toneOf(status) { return TONES[status] || 'new'; }
+
+  function chipWord(status) {
+    return { new: t('chipNew'), preparing: t('chipPreparing'), ready: t('chipReady'), delivered: t('chipDelivered'), cancelled: t('chipCancelled') }[status] || t('chipNew');
+  }
+
+  function statusCardHtml(changed) {
     var row = state.status;
     var status = row ? row.status : (state.statusError ? 'unknown' : 'new');
     var liveOn = state.online && !state.statusError;
     var checked = state.statusAt ? new Date(state.statusAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
     return '<div class="status-head">' +
+        '<span class="status-chip"><i class="dot"></i>' + esc(chipWord(status)) + '</span>' +
         '<span class="status-live' + (liveOn ? '' : ' off') + '"><i class="dot"></i>' + esc(liveOn ? t('live') : t('offlineTag')) + '</span>' +
-        (checked ? '<span class="section-note">' + esc(t('lastCheck')) + ' ' + esc(checked) + '</span>' : '') +
       '</div>' +
-      '<div class="status-big">' + esc(statusWord(status)) + '</div>' +
+      '<div class="status-big' + (changed ? ' changed' : '') + '">' + esc(statusWord(status)) + '</div>' +
       '<div class="status-say">' + esc(statusSay(status)) + '</div>' +
+      (checked ? '<div class="step-time" style="margin-top:8px">' + esc(t('lastCheck')) + ' ' + esc(checked) + '</div>' : '') +
       (status === 'cancelled' ? '' : trackHtml(row));
   }
 
@@ -723,7 +735,7 @@
         '<div class="ticket-code">' + esc(o.code || '') + '</div>' +
         '<div class="ticket-sub">' + esc(t('showCode')) + '</div>' +
       '</section>' +
-      '<section class="status-card" id="statusCard">' + statusCardHtml() + '</section>' +
+      '<section class="status-card tone-' + toneOf(state.status ? state.status.status : 'new') + '" id="statusCard">' + statusCardHtml(false) + '</section>' +
       orderSummaryHtml() +
       upiCardHtml() +
       '<p class="footer-note" style="margin-top:14px">' + esc(t('keepPage')) + '</p>' +
@@ -801,7 +813,12 @@
 
   function renderStatusCard() {
     var card = document.getElementById('statusCard');
-    if (card) card.innerHTML = statusCardHtml();
+    if (!card) return;
+    var key = state.status ? state.status.status : 'none';
+    var changed = !!state.lastStatusKey && state.lastStatusKey !== key;
+    state.lastStatusKey = key;
+    card.className = 'status-card tone-' + toneOf(key);
+    card.innerHTML = statusCardHtml(changed);
   }
 
   function offlineHtml() {
@@ -817,8 +834,10 @@
   /* ---------------- toast ---------------- */
 
   function toast(message, isError) {
+    if (state.sheet) return; /* the sheet already shows the change; a toast would sit on top of it */
     var host = document.getElementById('toasts');
     if (!host) return;
+    while (host.children.length >= 2) host.removeChild(host.firstChild);
     var el = document.createElement('div');
     el.className = 'toast' + (isError ? ' err' : '');
     el.textContent = message;
@@ -1211,6 +1230,8 @@
     window.addEventListener('scroll', function () {
       var bar = document.querySelector('.topbar');
       if (bar) bar.classList.toggle('scrolled', window.scrollY > 6);
+      var controls = document.querySelector('.controls');
+      if (controls) controls.classList.toggle('stuck', window.scrollY > 140);
     }, { passive: true });
   }
 
