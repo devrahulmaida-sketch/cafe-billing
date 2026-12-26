@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8712a">
+  <meta name="description" content="Aarohi Momos Cafe, Mandsaur. Menu dekho, order karo, counter se taiyar order le jao. Cash ya UPI.">
+  <title>Preview · Aarohi Momos Cafe</title>
+  <link rel="icon" href="icon-shop.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-shop-192.png">
+  <link rel="manifest" href="manifest-shop.webmanifest">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dev.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shop2.css?v=1">
+  <script>
+    /* The counter app used to live on this URL. Keep those links working:
+       #admin goes straight to the counter, and so does the shop's own
+       installed shortcut (standalone + the counter's saved local state). */
+    (function () {
+      var hash = location.hash || '';
+      if (/admin/i.test(hash)) { location.replace('counter.html#admin'); return; }
+      try {
+        var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        if (standalone && localStorage.getItem('counter-cafe-billing-v1')) location.replace('counter.html#admin');
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="topbarHost"></div>
+  <main class="shell" id="main">
+    <section class="hero" aria-hidden="true">
+      <div class="hero-top"><div>
+        <div class="hero-kicker">Aarohi Momos Cafe</div>
+        <h1 class="hero-title">Mandsaur ka momos, fresh banta hai</h1>
+      </div></div>
+      <div class="hero-steps">
+        <div class="hero-step"><span class="num">1</span><b>Menu se chuno</b>Item tap karo</div>
+        <div class="hero-step"><span class="num">2</span><b>Order karo</b>Code milega</div>
+        <div class="hero-step"><span class="num">3</span><b>Counter se lo</b>Taiyar hone par</div>
+      </div>
+    </section>
+    <div class="skeleton" aria-hidden="true">
+      <div class="sk-item"></div><div class="sk-item"></div><div class="sk-item"></div><div class="sk-item"></div>
+    </div>
+  </main>
+  <div id="cartbarHost"></div>
+  <div id="sheetHost"></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:20px;font-family:system-ui,sans-serif">
+      <h1 style="font-size:18px">Aarohi Momos Cafe</h1>
+      <p>Order karne ke liye JavaScript on karo. Ya counter par aakar order do: Station Road, Mandsaur.</p>
+    </div>
+  </noscript>
+
+  <script src="qr.js?v=9" defer></script>
+  <script src="shop2.js?v=1" defer></script>
+</body>
+</html>
